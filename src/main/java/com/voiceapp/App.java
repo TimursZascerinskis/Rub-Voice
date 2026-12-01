@@ -14,8 +14,10 @@ public class App extends Application
     public void start(Stage stage){
         Label title = new Label("RUBI VOICE APP");
 
-        //title style
-        
+        //title style something
+        Label subtitle = new Label("Voice ASsistant");
+        //subtitle style something
+
         StackPane root = new StackPane(title);
         Scene scene = new Scene(root, 600, 400);
 
