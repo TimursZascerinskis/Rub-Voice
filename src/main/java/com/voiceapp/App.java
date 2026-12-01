@@ -12,8 +12,11 @@ public class App extends Application
 {
     @Override
     public void start(Stage stage){
-        Label label = new Label("Hello, JavaFX!");
-        StackPane root = new StackPane(label);
+        Label title = new Label("RUBI VOICE APP");
+
+        //title style
+        
+        StackPane root = new StackPane(title);
         Scene scene = new Scene(root, 600, 400);
 
         stage.setTitle("JavaFX Application");
