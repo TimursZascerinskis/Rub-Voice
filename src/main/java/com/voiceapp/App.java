@@ -22,14 +22,16 @@ public class App extends Application
         VBox header  = new VBox(5, title, subtitle);
 
         StackPane root = new StackPane(header);
-        Scene scene = new Scene(root, 1000, 800);
-        
 
-
-        stage.setTitle("rubi-voice");
         root.setStyle("-fx-background-color: #1E293B;");
 
-        Image logo  = new Image(getClass().getResourceAsStream("/logo.png"));
+        Scene scene = new Scene(root, 1000, 800);
+
+        stage.setTitle("rubi-voice");
+
+        Image logo  = new Image(   
+            getClass().getResourceAsStream("/logo.png"));
+
         stage.getIcons().add(logo);
 
         stage.setScene(scene);
