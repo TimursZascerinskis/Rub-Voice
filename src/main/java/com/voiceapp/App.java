@@ -23,7 +23,7 @@ public class App extends Application
         VBox header  = new VBox(5, title, subtitle);
         
         Label footer = new Label ("Rubi Voice = 1.0");
-        footer.setStyle("-fx-text-fill: lightgray;");
+        footer.setStyle("-fx-text-fill: lightgray; -fx-font-size: 10px;");
         
         VBox root = new VBox(25, header, footer);
         root.setPadding(new Insets(35));
