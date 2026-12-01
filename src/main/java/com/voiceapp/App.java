@@ -16,15 +16,13 @@ public class App extends Application
         Label title = new Label("RUBI VOICE APP");
         title.setStyle("-fx-font-size: 25px;  -fx-font-weight: bold; -fx-text-fill: white;");
 
-        //title style something
         Label subtitle = new Label("Voice Assistant");
         subtitle.setStyle("-fx-font-size: 15px; -fx-text-fill: lightgray;");
 
-        //subtitle style something
         VBox header  = new VBox(5, title, subtitle);
 
         StackPane root = new StackPane(header);
-        Scene scene = new Scene(root, 600, 400);
+        Scene scene = new Scene(root, 1000, 800);
         
 
 
