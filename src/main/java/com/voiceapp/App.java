@@ -17,6 +17,7 @@ public class App extends Application
         Scene scene = new Scene(root, 600, 400);
 
         stage.setTitle("JavaFX Application");
+        root.setStyle("-fx-background-color: #1E293B;");
 
         Image logo  = new Image(getClass().getResourceAsStream("/logo.png"));
         stage.getIcons().add(logo);
