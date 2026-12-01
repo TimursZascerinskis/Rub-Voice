@@ -3,11 +3,11 @@ package com.voiceapp;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
-import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import javafx.scene.image.Image;
 import javafx.geometry.Insets;
+import javafx.geometry.Pos;
 
  
 public class App extends Application
@@ -27,6 +27,8 @@ public class App extends Application
         
         VBox root = new VBox(25, header, footer);
         root.setPadding(new Insets(35));
+        root.setAlignment(Pos.CENTER);
+        header.setAlignment(Pos.CENTER);
 
         root.setStyle("-fx-background-color: #1E293B;");
 
