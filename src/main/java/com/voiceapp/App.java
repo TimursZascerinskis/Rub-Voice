@@ -20,8 +20,12 @@ public class App extends Application
         subtitle.setStyle("-fx-font-size: 15px; -fx-text-fill: lightgray;");
 
         VBox header  = new VBox(5, title, subtitle);
-
         StackPane root = new StackPane(header);
+        
+        Label footer = new Label ("Rubi Voice = 1.0");
+        footer.setStyle("-fx-text-fill: lightgray;");
+        
+        
 
         root.setStyle("-fx-background-color: #1E293B;");
 
