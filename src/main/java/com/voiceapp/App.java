@@ -26,7 +26,7 @@ public class App extends Application
         
 
 
-        stage.setTitle("JavaFX Application");
+        stage.setTitle("rubi-voice");
         root.setStyle("-fx-background-color: #1E293B;");
 
         Image logo  = new Image(getClass().getResourceAsStream("/logo.png"));
