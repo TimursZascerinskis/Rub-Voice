@@ -7,6 +7,7 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import javafx.scene.image.Image;
+import javafx.geometry.Insets;
 
  
 public class App extends Application
@@ -25,6 +26,7 @@ public class App extends Application
         footer.setStyle("-fx-text-fill: lightgray;");
         
         VBox root = new VBox(25, header, footer);
+        root.setPadding(new Insets(35));
 
         root.setStyle("-fx-background-color: #1E293B;");
 
