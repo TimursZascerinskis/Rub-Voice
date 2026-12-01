@@ -16,9 +16,12 @@ public class App extends Application
 
         //title style something
         Label subtitle = new Label("Voice ASsistant");
-        //subtitle style something
 
-        StackPane root = new StackPane(title);
+        //subtitle style something
+        VBox header  = new VBox(3, title, subtitle);
+
+
+        StackPane root = new StackPane(header);
         Scene scene = new Scene(root, 600, 400);
 
         stage.setTitle("JavaFX Application");
