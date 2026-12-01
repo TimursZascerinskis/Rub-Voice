@@ -29,9 +29,10 @@ public class App extends Application
         languageSelector.getItems().add("English");
         languageSelector.getItems().add("Latviešu");
         languageSelector.setValue("English");
-
+        
         VBox topBar = new VBox(languageSelector);
         topBar.setAlignment(Pos.TOP_RIGHT);
+        topBar.setMaxWidth(Double.MAX_VALUE);
 
         
         VBox root = new VBox(25, topBar, header, footer);
