@@ -8,7 +8,7 @@ import javafx.stage.Stage;
 import javafx.scene.image.Image;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
-
+import javafx.scene.control.ComboBox;
  
 public class App extends Application
 {
@@ -24,8 +24,17 @@ public class App extends Application
         
         Label footer = new Label ("Rubi Voice = 1.0");
         footer.setStyle("-fx-text-fill: lightgray; -fx-font-size: 10px;");
+
+        ComboBox<String> languageSelector = new ComboBox<>();
+        languageSelector.getItems().add("English");
+        languageSelector.getItems().add("Latviešu");
+        languageSelector.setValue("English");
+
+        VBox topBar = new VBox(languageSelector);
+        topBar.setAlignment(Pos.TOP_RIGHT);
+
         
-        VBox root = new VBox(25, header, footer);
+        VBox root = new VBox(25, topBar, header, footer);
         root.setPadding(new Insets(35));
         root.setAlignment(Pos.CENTER);
         header.setAlignment(Pos.CENTER);
