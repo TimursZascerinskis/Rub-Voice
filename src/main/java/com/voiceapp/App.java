@@ -14,12 +14,14 @@ public class App extends Application
     @Override
     public void start(Stage stage){
         Label title = new Label("RUBI VOICE APP");
+        title.setStyle("-fx-font-size: 25px;  -fx-font-weight: bold; -fx-text-fill: white;");
 
         //title style something
-        Label subtitle = new Label("Voice ASsistant");
+        Label subtitle = new Label("Voice Assistant");
+        subtitle.setStyle("-fx-font-size: 15px; -fx-text-fill: lightgray;");
 
         //subtitle style something
-        VBox header  = new VBox(3, title, subtitle);
+        VBox header  = new VBox(5, title, subtitle);
 
         StackPane root = new StackPane(header);
         Scene scene = new Scene(root, 600, 400);
