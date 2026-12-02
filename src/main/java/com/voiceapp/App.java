@@ -27,6 +27,15 @@ public class App extends Application
         status.setStyle("-fx-font-size: 13; -fx-text-fill: lightgray");
 
         Button micButton = new Button("🎤 Start");
+        micButton.setStyle(
+            "-fx-background-color: #2563EB;"+ 
+            "-fx-text-fill: white;"+
+            "-fx-font-weight: bold;"+
+            "-fx-background-radius: 25px;"+ 
+            "-fx-font-size: 16px;"+ 
+            "-fx-padding: 15px 35px;"+ 
+            "-fx-cursor: hand;"
+        );
 
         Label lastCommand = new Label("No commands yet");
         lastCommand.setStyle("-fx-text-fill: white; -fx-font-size: 14px");
