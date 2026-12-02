@@ -9,6 +9,7 @@ import javafx.scene.image.Image;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.Button;
 
 public class App extends Application
 {
@@ -24,6 +25,8 @@ public class App extends Application
 
         Label status = new Label("Press the microphone to start");
         status.setStyle("-fx-font-size: 13; -fx-text-fill: lightgray");
+
+        Button micButton = new Button("🎤 Start")
 
         Label footer = new Label ("Rubi Voice = 1.0");
         footer.setStyle("-fx-text-fill: lightgray; -fx-font-size: 10px;");
