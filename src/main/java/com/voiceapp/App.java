@@ -27,7 +27,6 @@ public class App extends Application
         status.setStyle("-fx-font-size: 13; -fx-text-fill: lightgray");
 
         Button micButton = new Button("🎤 Start");
-        //style for button
 
         Label lastCommand = new Label("No commands yet");
         lastCommand.setStyle("-fx-text-fill: white; -fx-font-size: 14px");
@@ -39,10 +38,10 @@ public class App extends Application
         commandPanel.setMaxWidth(300);
         commandPanel.setStyle("-fx-background-color: #2f4058; -fx-background-radius: 15px");
 
-        boolean isListening = false;
+        boolean[] isListening = {false};
         micButton.setOnAction(event -> {
-            if(isListening == true){
-                isListening = false;
+            if(isListening[0] == true){
+                isListening[0] = false;
 
                 status.setText("Press the microphone to start");
                 micButton.setText("🎤 Start");
@@ -50,7 +49,7 @@ public class App extends Application
                 status.setStyle("-fx-text-fill: green");
                 lastCommand.setText("No commands yet");
             }else{
-                isListening = true;
+                isListening[0] = true;
 
                 status.setText("Listening...");
                 micButton.setText("🔴 Stop ");
