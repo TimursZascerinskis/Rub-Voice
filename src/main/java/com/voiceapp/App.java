@@ -54,7 +54,15 @@ public class App extends Application
 
                 status.setText("Press the microphone to start");
                 micButton.setText("🎤 Start");
-                //style off mic
+                micButton.setStyle(
+                    "-fx-background-color: #2563EB;"+ 
+                    "-fx-text-fill: white;"+
+                    "-fx-font-weight: bold;"+
+                    "-fx-background-radius: 25px;"+ 
+                    "-fx-font-size: 16px;"+ 
+                    "-fx-padding: 15px 35px;"+ 
+                    "-fx-cursor: hand;"
+                );
                 status.setStyle("-fx-text-fill: green");
                 lastCommand.setText("No commands yet");
             }else{
@@ -62,7 +70,15 @@ public class App extends Application
 
                 status.setText("Listening...");
                 micButton.setText("🔴 Stop ");
-                //style on mic
+                micButton.setStyle(
+                    "-fx-background-color: #DC2626;"+ 
+                    "-fx-text-fill: white;"+
+                    "-fx-font-weight: bold;"+
+                    "-fx-background-radius: 25px;"+ 
+                    "-fx-font-size: 16px;"+ 
+                    "-fx-padding: 15px 35px;"+ 
+                    "-fx-cursor: hand;"
+                );
                 status.setStyle("-fx-text-fill: lightgray");
                 lastCommand.setText("Waiting for voice command ...");
 
