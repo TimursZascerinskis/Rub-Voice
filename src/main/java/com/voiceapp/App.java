@@ -48,7 +48,7 @@ public class App extends Application
                 micButton.setText("🎤 Start");
                 //style off mic
                 status.setStyle("-fx-text-fill: green");
-                lastCommand.setText("Waiting for voice command ...");
+                lastCommand.setText("No commands yet");
             }else{
                 isListening = true;
 
@@ -56,7 +56,8 @@ public class App extends Application
                 micButton.setText("🔴 Stop ");
                 //style on mic
                 status.setStyle("-fx-text-fill: lightgray");
-                lastCommand.setText("No commands yet");
+                lastCommand.setText("Waiting for voice command ...");
+
             }
 
         });
