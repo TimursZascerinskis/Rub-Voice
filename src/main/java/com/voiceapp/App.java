@@ -67,9 +67,7 @@ public class App extends Application
 
                 status.setText("Press the microphone to start");
                 micButton.setText("🎤 Start");
-                micButton.setStyle(
-                    buttonStyle
-                );
+                micButton.setStyle(buttonStyle);
                 status.setStyle("-fx-text-fill: green");
                 lastCommand.setText("No commands yet");
             }else{
@@ -77,9 +75,7 @@ public class App extends Application
 
                 status.setText("Listening...");
                 micButton.setText("🔴 Stop ");
-                micButton.setStyle(
-                    stopStyle
-                );
+                micButton.setStyle(stopStyle);
                 status.setStyle("-fx-text-fill: lightgray");
                 lastCommand.setText("Waiting for voice command ...");
 
@@ -94,14 +90,15 @@ public class App extends Application
         languageSelector.getItems().add("English");
         languageSelector.getItems().add("Latviešu");
         languageSelector.setValue("English");
-        
+
         languageSelector.setOnAction(event -> {
             if(languageSelector.getValue().equals("English")){
                 title.setText("RUBI VOICE APP");
                 subtitle.setText("Voice Assistant");
                 status.setText("Press the microphone to start");
                 lastCommand.setText("No commands yet");
-            }else if(languageSelector.getValue().equals("Latviešu")){
+            }
+            else if(languageSelector.getValue().equals("Latviešu")){
                 title.setText("RUBI VOICE APP");
                 subtitle.setText("Balss asistents");
                 status.setText("Nospiediet mikrofonu, lai sāktu");
@@ -147,4 +144,4 @@ public class App extends Application
     }
 }
 //mvn javafx:run
-//3 style for micButton
+//style for switch language button
