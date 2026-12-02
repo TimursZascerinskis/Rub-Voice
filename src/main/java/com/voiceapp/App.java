@@ -54,6 +54,8 @@ public class App extends Application
         commandPanel.setAlignment(Pos.CENTER);
         commandPanel.setMaxWidth(300);
 
+        commandPanel.setStyle("-fx-background-color: #2f4058; -fx-background-radius: 15px");
+
         Label footer = new Label ("Rubi Voice = 1.0");
         footer.setStyle("-fx-text-fill: lightgray; -fx-font-size: 10px;");
 
@@ -73,6 +75,7 @@ public class App extends Application
             header,
             micButton,
             status,
+            commandPanel,
             footer
         );
         root.setPadding(new Insets(35));
@@ -99,3 +102,4 @@ public class App extends Application
     }
 }
 //mvn javafx:run
+//2 style for commandPanel and micButton
