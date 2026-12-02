@@ -28,10 +28,21 @@ public class App extends Application
 
         Button micButton = new Button("🎤 Start");
         //style for button
+        boolean isListening = false;
 
         micButton.setOnAction(event -> {
-            status.setText("Listening...");
-            micButton.setText("🔴 Stop ");
+            if(isListening == true){
+                isListening = false;
+
+                status.setText("Press the microphone to start");
+                micButton.setText("🎤 Start");
+            }else{
+                isListening = true;
+
+                status.setText("Listening...");
+                micButton.setText("🔴 Stop ");
+            }
+
         })
 
         Label footer = new Label ("Rubi Voice = 1.0");
