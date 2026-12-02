@@ -43,7 +43,7 @@ public class App extends Application
                 micButton.setText("🔴 Stop ");
             }
 
-        })
+        });
 
         Label footer = new Label ("Rubi Voice = 1.0");
         footer.setStyle("-fx-text-fill: lightgray; -fx-font-size: 10px;");
@@ -58,7 +58,14 @@ public class App extends Application
         topBar.setMaxWidth(Double.MAX_VALUE);
 
 
-        VBox root = new VBox(25, topBar, header, footer);
+        VBox root = new VBox(
+            25,
+            topBar,
+            header,
+            micButton,
+            status,
+            footer
+        );
         root.setPadding(new Insets(35));
         root.setAlignment(Pos.CENTER);
         header.setAlignment(Pos.CENTER);
