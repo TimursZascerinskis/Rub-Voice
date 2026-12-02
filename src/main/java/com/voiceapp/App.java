@@ -26,7 +26,13 @@ public class App extends Application
         Label status = new Label("Press the microphone to start");
         status.setStyle("-fx-font-size: 13; -fx-text-fill: lightgray");
 
-        Button micButton = new Button("🎤 Start")
+        Button micButton = new Button("🎤 Start");
+        //style for button
+
+        micButton.setOnAction(event -> {
+            status.setText("Listening...");
+            micButton.setText("🔴 Stop ");
+        })
 
         Label footer = new Label ("Rubi Voice = 1.0");
         footer.setStyle("-fx-text-fill: lightgray; -fx-font-size: 10px;");
