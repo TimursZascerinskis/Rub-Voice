@@ -94,6 +94,20 @@ public class App extends Application
         languageSelector.getItems().add("English");
         languageSelector.getItems().add("Latviešu");
         languageSelector.setValue("English");
+        
+        languageSelector.setOnAction(event -> {
+            if(languageSelector.getValue().equals("English")){
+                title.setText("RUBI VOICE APP");
+                subtitle.setText("Voice Assistant");
+                status.setText("Press the microphone to start");
+                lastCommand.setText("No commands yet");
+            }else if(languageSelector.getValue().equals("Latviešu")){
+                title.setText("RUBI VOICE APP");
+                subtitle.setText("Balss asistents");
+                status.setText("Nospiediet mikrofonu, lai sāktu");
+                lastCommand.setText("Pagaidām nav komandu");
+            }
+        });
 
         VBox topBar = new VBox(languageSelector);
         topBar.setAlignment(Pos.TOP_RIGHT);
