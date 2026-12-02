@@ -9,7 +9,7 @@ import javafx.scene.image.Image;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.ComboBox;
- 
+
 public class App extends Application
 {
     @Override
@@ -21,7 +21,10 @@ public class App extends Application
         subtitle.setStyle("-fx-font-size: 15px; -fx-text-fill: lightgray;");
 
         VBox header  = new VBox(5, title, subtitle);
-        
+
+        Label status = new Label("Press the microphone to start");
+        status.setStyle("-fx-font-size: 13; -fx-text-fill: lightgray");
+
         Label footer = new Label ("Rubi Voice = 1.0");
         footer.setStyle("-fx-text-fill: lightgray; -fx-font-size: 10px;");
 
@@ -29,12 +32,12 @@ public class App extends Application
         languageSelector.getItems().add("English");
         languageSelector.getItems().add("Latviešu");
         languageSelector.setValue("English");
-        
+
         VBox topBar = new VBox(languageSelector);
         topBar.setAlignment(Pos.TOP_RIGHT);
         topBar.setMaxWidth(Double.MAX_VALUE);
 
-        
+
         VBox root = new VBox(25, topBar, header, footer);
         root.setPadding(new Insets(35));
         root.setAlignment(Pos.CENTER);
@@ -46,7 +49,7 @@ public class App extends Application
 
         stage.setTitle("rubi-voice");
 
-        Image logo  = new Image(   
+        Image logo  = new Image(
             getClass().getResourceAsStream("/logo.png"));
 
         stage.getIcons().add(logo);
