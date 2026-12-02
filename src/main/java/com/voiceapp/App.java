@@ -47,6 +47,25 @@ public class App extends Application
         commandPanel.setMaxWidth(300);
         commandPanel.setStyle("-fx-background-color: #2f4058; -fx-background-radius: 15px");
 
+        String buttonStyle = 
+            "-fx-background-color: #2563EB;"+ 
+            "-fx-text-fill: white;"+
+            "-fx-font-weight: bold;"+
+            "-fx-background-radius: 25px;"+ 
+            "-fx-font-size: 16px;"+ 
+            "-fx-padding: 15px 35px;"+ 
+            "-fx-cursor: hand;"
+        ;
+        String stopStyle = 
+            "-fx-background-color: #DC2626;"+ 
+            "-fx-text-fill: white;"+
+            "-fx-font-weight: bold;"+
+            "-fx-background-radius: 25px;"+ 
+            "-fx-font-size: 16px;"+ 
+            "-fx-padding: 15px 35px;"+ 
+            "-fx-cursor: hand;"
+        ;
+
         boolean[] isListening = {false};
         micButton.setOnAction(event -> {
             if(isListening[0] == true){
@@ -55,13 +74,7 @@ public class App extends Application
                 status.setText("Press the microphone to start");
                 micButton.setText("🎤 Start");
                 micButton.setStyle(
-                    "-fx-background-color: #2563EB;"+ 
-                    "-fx-text-fill: white;"+
-                    "-fx-font-weight: bold;"+
-                    "-fx-background-radius: 25px;"+ 
-                    "-fx-font-size: 16px;"+ 
-                    "-fx-padding: 15px 35px;"+ 
-                    "-fx-cursor: hand;"
+                    buttonStyle
                 );
                 status.setStyle("-fx-text-fill: green");
                 lastCommand.setText("No commands yet");
@@ -71,13 +84,7 @@ public class App extends Application
                 status.setText("Listening...");
                 micButton.setText("🔴 Stop ");
                 micButton.setStyle(
-                    "-fx-background-color: #DC2626;"+ 
-                    "-fx-text-fill: white;"+
-                    "-fx-font-weight: bold;"+
-                    "-fx-background-radius: 25px;"+ 
-                    "-fx-font-size: 16px;"+ 
-                    "-fx-padding: 15px 35px;"+ 
-                    "-fx-cursor: hand;"
+                    stopStyle
                 );
                 status.setStyle("-fx-text-fill: lightgray");
                 lastCommand.setText("Waiting for voice command ...");
