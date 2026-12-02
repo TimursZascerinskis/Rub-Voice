@@ -36,11 +36,17 @@ public class App extends Application
 
                 status.setText("Press the microphone to start");
                 micButton.setText("🎤 Start");
+                //style off mic
+                status.setStyle("-fx-text-fill: green");
+                lastCommand.setText("Waiting for voice command ...");
             }else{
                 isListening = true;
 
                 status.setText("Listening...");
                 micButton.setText("🔴 Stop ");
+                //style on mic
+                status.setStyle("-fx-text-fill: lightgray");
+                lastCommand.setText("No commands yet");
             }
 
         });
@@ -102,4 +108,4 @@ public class App extends Application
     }
 }
 //mvn javafx:run
-//2 style for commandPanel and micButton
+//3 style for micButton
