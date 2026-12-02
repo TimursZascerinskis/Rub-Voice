@@ -28,8 +28,18 @@ public class App extends Application
 
         Button micButton = new Button("🎤 Start");
         //style for button
-        boolean isListening = false;
 
+        Label lastCommand = new Label("No commands yet");
+        lastCommand.setStyle("-fx-text-fill: white; -fx-font-size: 14px");
+
+        VBox commandPanel = new VBox(10, new Label("LAST COMMAND"), lastCommand);
+
+        commandPanel.setPadding(new Insets(20));
+        commandPanel.setAlignment(Pos.CENTER);
+        commandPanel.setMaxWidth(300);
+        commandPanel.setStyle("-fx-background-color: #2f4058; -fx-background-radius: 15px");
+
+        boolean isListening = false;
         micButton.setOnAction(event -> {
             if(isListening == true){
                 isListening = false;
@@ -50,17 +60,6 @@ public class App extends Application
             }
 
         });
-
-        Label lastCommand = new Label("No commands yet");
-        lastCommand.setStyle("-fx-text-fill: white; -fx-font-size: 14px");
-
-        VBox commandPanel = new VBox(10, new Label("LAST COMMAND"), lastCommand);
-
-        commandPanel.setPadding(new Insets(20));
-        commandPanel.setAlignment(Pos.CENTER);
-        commandPanel.setMaxWidth(300);
-
-        commandPanel.setStyle("-fx-background-color: #2f4058; -fx-background-radius: 15px");
 
         Label footer = new Label ("Rubi Voice = 1.0");
         footer.setStyle("-fx-text-fill: lightgray; -fx-font-size: 10px;");
