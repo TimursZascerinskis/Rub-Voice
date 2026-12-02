@@ -50,6 +50,10 @@ public class App extends Application
 
         VBox commandPanel = new VBox(10, new Label("LAST COMMAND"), lastCommand);
 
+        commandPanel.setPadding(new Insets(20));
+        commandPanel.setAlignment(Pos.CENTER);
+        commandPanel.setMaxWidth(300);
+
         Label footer = new Label ("Rubi Voice = 1.0");
         footer.setStyle("-fx-text-fill: lightgray; -fx-font-size: 10px;");
 
