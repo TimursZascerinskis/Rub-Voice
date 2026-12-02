@@ -46,6 +46,7 @@ public class App extends Application
         });
 
         Label lastCommand = new Label("No commands yet");
+        lastCommand.setStyle("-fx-text-fill: white; -fx-font-size: 14px");
 
         Label footer = new Label ("Rubi Voice = 1.0");
         footer.setStyle("-fx-text-fill: lightgray; -fx-font-size: 10px;");
