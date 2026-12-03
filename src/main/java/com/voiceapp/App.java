@@ -26,27 +26,30 @@ public class App extends Application
         Label status = new Label("Press the microphone to start");
         status.setStyle("-fx-font-size: 13; -fx-text-fill: lightgray");
 
-        String buttonStyle = 
-            "-fx-background-color: #2563EB;"+ 
+        String buttonStyle =
+            "-fx-background-color: #2563EB;"+
             "-fx-text-fill: white;"+
             "-fx-font-weight: bold;"+
-            "-fx-background-radius: 25px;"+ 
-            "-fx-font-size: 16px;"+ 
-            "-fx-padding: 15px 35px;"+ 
+            "-fx-background-radius: 25px;"+
+            "-fx-font-size: 16px;"+
+            "-fx-padding: 15px 35px;"+
             "-fx-cursor: hand;"
         ;
-        String stopStyle = 
-            "-fx-background-color: #DC2626;"+ 
+        String stopStyle =
+            "-fx-background-color: #DC2626;"+
             "-fx-text-fill: white;"+
             "-fx-font-weight: bold;"+
-            "-fx-background-radius: 25px;"+ 
-            "-fx-font-size: 16px;"+ 
-            "-fx-padding: 15px 35px;"+ 
+            "-fx-background-radius: 25px;"+
+            "-fx-font-size: 16px;"+
+            "-fx-padding: 15px 35px;"+
             "-fx-cursor: hand;"
         ;
 
         Button micButton = new Button("🎤 Start");
         micButton.setStyle(buttonStyle);
+
+        Button demoButton= new Button("DEMO without microphone");
+        demoButton.setStyle(buttonStyle);
 
         Label lastCommand = new Label("No commands yet");
         lastCommand.setStyle("-fx-text-fill: white; -fx-font-size: 14px");
