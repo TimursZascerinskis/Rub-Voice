@@ -7,4 +7,8 @@ public class CommandManager {
     public void addCommand(Command command) {
         commands.add(command);
     }
+
+    public ArrayList<Command> getCommands() {
+        return commands;
+    }
 }
