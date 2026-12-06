@@ -64,6 +64,16 @@ public class App extends Application
         Button executeButton = new Button("Execute");
         executeButton.setStyle(buttonStyle);
 
+        executeButton.setOnAction (event -> {
+            String inputCommand = commandInput.getText().toLowerCase();
+            for (Command command : commandManager.getCommands()) {
+                if (command.getName().equalsIgnoreCase(inputCommand)) {
+                    System.out.println("Command found!");
+                    System.out.println("Action: " + command.getAction());
+                }
+            }
+        });
+
         Label lastCommand = new Label("No commands yet");
         lastCommand.setStyle("-fx-text-fill: white; -fx-font-size: 14px");
 
@@ -133,6 +143,7 @@ public class App extends Application
             header,
             micButton,
             commandInput,
+            executeButton,
             status,
             commandPanel,
             footer
