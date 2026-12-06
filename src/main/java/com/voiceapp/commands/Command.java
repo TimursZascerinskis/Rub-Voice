@@ -8,5 +8,17 @@ public class Command {
         this.name = name;
         this.action = action;
     }
+    public String getName() {
+        return name;
+    }
+    public String getAction() {
+        return action;
+    }
+    public void setName(String name) {
+        this.name = name;
+    }
+    public void setAction(String action) {
+        this.action = action;
+    }
     
 }
