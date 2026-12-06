@@ -3,11 +3,11 @@ import java.util.ArrayList;
 
 public class CommandManager {
     private ArrayList<Command> commands = new ArrayList<>();
-
+    // CREATE
     public void addCommand(Command command) {
         commands.add(command);
     }
-
+    // READ
     public ArrayList<Command> getCommands() {
         return commands;
     }
