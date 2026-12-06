@@ -10,11 +10,19 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Button;
+import com.voiceapp.commands.Command;
+import com.voiceapp.commands.CommandManager;
 
 public class App extends Application
 {
     @Override
     public void start(Stage stage){
+        CommandManager commandManager = new CommandManager();
+
+        commandManager.addCommand(new Command("open youtube", "https://www.youtube.com"));
+        commandManager.addCommand(new Command("open browser", "https://www.google.com"));
+        commandManager.addCommand(new Command("open notepad", "notepad"));
+
         Label title = new Label("RUBI VOICE APP");
         title.setStyle("-fx-font-size: 25px;  -fx-font-weight: bold; -fx-text-fill: white;");
 
