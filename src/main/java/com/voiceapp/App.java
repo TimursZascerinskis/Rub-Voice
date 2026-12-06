@@ -79,6 +79,9 @@ public class App extends Application
         Button executeButton = new Button("Execute");
         executeButton.setStyle(buttonStyle);
 
+        Button manageCommandsButton = new Button("Manage Commands");
+        manageCommandsButton.setStyle(buttonStyle);
+
         executeButton.setOnAction (event -> {
             String inputCommand = commandInput.getText().toLowerCase();
             for (Command command : commandManager.getCommands()) {
@@ -86,10 +89,10 @@ public class App extends Application
                     try{
                         Desktop.getDesktop().browse(new URI(command.getAction()));
                         status.setText("Executed command: " + command.getName());
-                        lastCommand.setText("Last command: " + command.getName());
+                        lastCommand.setText(command.getName());
                     }catch(Exception e){
                         status.setText("Could not execute command");
-                        lastCommand.setText("Last command: " + command.getName());
+                        lastCommand.setText(command.getName());
                         e.printStackTrace();
                     }
                     return;
@@ -159,6 +162,7 @@ public class App extends Application
             micButton,
             commandInput,
             executeButton,
+            manageCommandsButton,
             status,
             commandPanel,
             footer
