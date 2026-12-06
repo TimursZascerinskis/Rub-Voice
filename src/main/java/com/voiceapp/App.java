@@ -93,6 +93,15 @@ public class App extends Application
             commandList.setMaxHeight(200);
             commandList.setMaxWidth(400);
 
+            TextField commandNameInput = new TextField();
+            commandNameInput.setPromptText("Enter command name...");
+
+            TextField commandActionInput = new TextField();
+            commandActionInput.setPromptText("Enter command action...");
+
+            Button addCommandButton = new Button("Add Command");
+            addCommandButton.setStyle(buttonStyle);
+
             for (Command command : commandManager.getCommands()) {
                 commandList.getItems().add(
                     command.getName() + " -> " + command.getAction()
