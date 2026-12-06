@@ -249,3 +249,6 @@ public class App extends Application
 //mvn javafx:run
 //style for switch language button 
 //style fot input field
+//update and delete commands in Command Manager 
+//style list in manage commands window
+//app.java fix style 
