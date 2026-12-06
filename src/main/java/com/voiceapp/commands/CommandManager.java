@@ -11,4 +11,9 @@ public class CommandManager {
     public ArrayList<Command> getCommands() {
         return commands;
     }
+    // UPDATE
+    // DELETE
+    public void removeCommand(Command command) {
+        commands.remove(command);
+    }
 }
