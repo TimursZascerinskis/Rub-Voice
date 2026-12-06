@@ -16,6 +16,7 @@ import com.voiceapp.commands.CommandManager;
 
 import java.awt.Desktop;
 import java.net.URI;
+import javafx.scene.control.ListView;
 
 public class App extends Application
 {
@@ -88,7 +89,18 @@ public class App extends Application
             Label windowTitle = new Label("Manage Commands");
             windowTitle.setStyle("-fx-font-size: 23px; -fx-font-weight: bold; -fx-text-fill: white;");
 
-            VBox commandRoot = new VBox(20, windowTitle);
+            ListView<String> commandList = new ListView<>();
+            commandList.setMaxHeight(200);
+            commandList.setMaxWidth(400);
+
+            for (Command command : commandManager.getCommands()) {
+                commandList.getItems().add(
+                    command.getName() + " -> " + command.getAction()
+                );
+            }
+
+
+            VBox commandRoot = new VBox(20, windowTitle, commandList);
             commandRoot.setPadding(new Insets(30));
             commandRoot.setAlignment(Pos.CENTER);
             commandRoot.setStyle("-fx-background-color: #1E293B;");
