@@ -12,6 +12,10 @@ public class CommandManager {
         return commands;
     }
     // UPDATE
+    public void updateCommand(Command command, String newName, String newAction) {
+        command.setName(newName);
+        command.setAction(newAction);
+    }
     // DELETE
     public void removeCommand(Command command) {
         commands.remove(command);
