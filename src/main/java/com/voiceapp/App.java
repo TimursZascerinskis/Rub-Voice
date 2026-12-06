@@ -22,6 +22,9 @@ public class App extends Application
         commandManager.addCommand(new Command("open youtube", "https://www.youtube.com"));
         commandManager.addCommand(new Command("open browser", "https://www.google.com"));
         commandManager.addCommand(new Command("open notepad", "notepad"));
+        for (Command command : commandManager.getCommands()) {
+            System.out.println(command.getName() + " -> " + command.getAction());
+        }
 
         Label title = new Label("RUBI VOICE APP");
         title.setStyle("-fx-font-size: 25px;  -fx-font-weight: bold; -fx-text-fill: white;");
@@ -55,9 +58,6 @@ public class App extends Application
 
         Button micButton = new Button("🎤 Start");
         micButton.setStyle(buttonStyle);
-
-        Button demoButton= new Button("DEMO without microphone");
-        demoButton.setStyle(buttonStyle);
 
         Label lastCommand = new Label("No commands yet");
         lastCommand.setStyle("-fx-text-fill: white; -fx-font-size: 14px");
