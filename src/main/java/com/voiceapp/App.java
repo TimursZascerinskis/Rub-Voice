@@ -82,6 +82,22 @@ public class App extends Application
         Button manageCommandsButton = new Button("Manage Commands");
         manageCommandsButton.setStyle(buttonStyle);
 
+        manageCommandsButton.setOnAction(event -> {
+            Stage commandStage = new Stage();
+
+            Label windowTitle = new Label("Manage Commands");
+            windowTitle.setStyle("-fx-font-size: 23px; -fx-font-weight: bold; -fx-text-fill: white;");
+
+            VBox commandRoot = new VBox(20, windowTitle);
+            commandRoot.setPadding(new Insets(30));
+            commandRoot.setAlignment(Pos.CENTER);
+            commandRoot.setStyle("-fx-background-color: #1E293B;");
+
+            Scene commandScene = new Scene(commandRoot, 600, 400);
+            commandStage.setScene(commandScene);
+            commandStage.show();
+        });
+
         executeButton.setOnAction (event -> {
             String inputCommand = commandInput.getText().toLowerCase();
             for (Command command : commandManager.getCommands()) {
