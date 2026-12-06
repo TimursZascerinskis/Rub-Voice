@@ -14,6 +14,9 @@ import javafx.scene.control.TextField;
 import com.voiceapp.commands.Command;
 import com.voiceapp.commands.CommandManager;
 
+import java.awt.Desktop;
+import java.net.URI;
+
 public class App extends Application
 {
     @Override
@@ -68,10 +71,17 @@ public class App extends Application
             String inputCommand = commandInput.getText().toLowerCase();
             for (Command command : commandManager.getCommands()) {
                 if (command.getName().equalsIgnoreCase(inputCommand)) {
-                    System.out.println("Command found!");
-                    System.out.println("Action: " + command.getAction());
+                    try{
+                        Desktop.getDesktop().browse(new URI(command.getAction()));
+                        status.setText("Executed command: " + command.getName());
+                    }catch(Exception e){
+                        status.setText("Could not execute command");
+                        e.printStackTrace();
+                    }
+                    return;
                 }
             }
+            status.setText("Command not found!");
         });
 
         Label lastCommand = new Label("No commands yet");
