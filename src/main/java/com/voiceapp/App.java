@@ -102,6 +102,18 @@ public class App extends Application
             Button addCommandButton = new Button("Add Command");
             addCommandButton.setStyle(buttonStyle);
 
+            addCommandButton.setOnAction(addEvent -> {
+                String name = commandNameInput.getText();
+                String action = commandActionInput.getText();
+
+                Command newCommand = new Command(name, action);
+                commandManager.addCommand(newCommand);
+                commandList.getItems().add(name + " -> " + action);
+
+                commandNameInput.clear();
+                commandActionInput.clear();
+            });
+
             for (Command command : commandManager.getCommands()) {
                 commandList.getItems().add(
                     command.getName() + " -> " + command.getAction()
@@ -109,7 +121,14 @@ public class App extends Application
             }
 
 
-            VBox commandRoot = new VBox(20, windowTitle, commandList);
+            VBox commandRoot = new VBox(
+                20, 
+                windowTitle, 
+                commandList,
+                commandNameInput,
+                commandActionInput,
+                addCommandButton
+            );
             commandRoot.setPadding(new Insets(30));
             commandRoot.setAlignment(Pos.CENTER);
             commandRoot.setStyle("-fx-background-color: #1E293B;");
