@@ -10,6 +10,7 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Button;
+import javafx.scene.control.TextField;
 import com.voiceapp.commands.Command;
 import com.voiceapp.commands.CommandManager;
 
@@ -58,6 +59,10 @@ public class App extends Application
 
         Button micButton = new Button("🎤 Start");
         micButton.setStyle(buttonStyle);
+
+        TextField commandInput = new TextField();
+        commandInput.setPromptText("Enter a command...");
+        commandInput.setMaxWidth(300);
 
         Label lastCommand = new Label("No commands yet");
         lastCommand.setStyle("-fx-text-fill: white; -fx-font-size: 14px");
@@ -127,6 +132,7 @@ public class App extends Application
             topBar,
             header,
             micButton,
+            commandInput,
             status,
             commandPanel,
             footer
