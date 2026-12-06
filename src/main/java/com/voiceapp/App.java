@@ -64,6 +64,18 @@ public class App extends Application
         commandInput.setPromptText("Enter a command...");
         commandInput.setMaxWidth(300);
 
+        Label lastCommand = new Label("No commands yet");
+        lastCommand.setStyle("-fx-text-fill: white; -fx-font-size: 14px");
+
+        VBox commandPanel = new VBox(10, new Label("LAST COMMAND"), lastCommand);
+
+        commandPanel.setPadding(new Insets(20));
+        commandPanel.setAlignment(Pos.CENTER);
+        commandPanel.setMaxWidth(300);
+        commandPanel.setStyle("-fx-background-color: #2f4058; -fx-background-radius: 15px");
+
+
+
         Button executeButton = new Button("Execute");
         executeButton.setStyle(buttonStyle);
 
@@ -74,25 +86,18 @@ public class App extends Application
                     try{
                         Desktop.getDesktop().browse(new URI(command.getAction()));
                         status.setText("Executed command: " + command.getName());
+                        lastCommand.setText("Last command: " + command.getName());
                     }catch(Exception e){
                         status.setText("Could not execute command");
+                        lastCommand.setText("Last command: " + command.getName());
                         e.printStackTrace();
                     }
                     return;
                 }
             }
             status.setText("Command not found!");
+            lastCommand.setText("Last command: Not found");
         });
-
-        Label lastCommand = new Label("No commands yet");
-        lastCommand.setStyle("-fx-text-fill: white; -fx-font-size: 14px");
-
-        VBox commandPanel = new VBox(10, new Label("LAST COMMAND"), lastCommand);
-
-        commandPanel.setPadding(new Insets(20));
-        commandPanel.setAlignment(Pos.CENTER);
-        commandPanel.setMaxWidth(300);
-        commandPanel.setStyle("-fx-background-color: #2f4058; -fx-background-radius: 15px");
 
 
 
