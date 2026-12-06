@@ -61,6 +61,9 @@ public class App extends Application
         commandInput.setPromptText("Enter a command...");
         commandInput.setMaxWidth(300);
 
+        Button executeButton = new Button("Execute");
+        executeButton.setStyle(buttonStyle);
+
         Label lastCommand = new Label("No commands yet");
         lastCommand.setStyle("-fx-text-fill: white; -fx-font-size: 14px");
 
