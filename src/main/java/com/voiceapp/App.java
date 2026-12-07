@@ -64,6 +64,7 @@ public class App extends Application
         TextField commandInput = new TextField();
         commandInput.setPromptText("Enter a command...");
         commandInput.setMaxWidth(300);
+        commandInput.setStyle("-fx-background-color: #2f4058");
 
         Label lastCommand = new Label("No commands yet");
         lastCommand.setStyle("-fx-text-fill: white; -fx-font-size: 14px");
@@ -92,12 +93,15 @@ public class App extends Application
             ListView<String> commandList = new ListView<>();
             commandList.setMaxHeight(200);
             commandList.setMaxWidth(400);
+            //commandList.setStyle("-fx-background-color: #2f4058");
 
             TextField commandNameInput = new TextField();
             commandNameInput.setPromptText("Enter command name...");
+            commandNameInput.setStyle("-fx-background-color: #2f4058");
 
             TextField commandActionInput = new TextField();
             commandActionInput.setPromptText("Enter command action...");
+            commandActionInput.setStyle("-fx-background-color: #2f4058");
 
             Button addCommandButton = new Button("Add Command");
             addCommandButton.setStyle(buttonStyle);
