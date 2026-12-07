@@ -168,6 +168,7 @@ public class App extends Application
                 commandNameInput,
                 commandActionInput,
                 addCommandButton,
+                updateCommandButton,
                 deleteCommandButton
             );
             commandRoot.setPadding(new Insets(30));
