@@ -28,6 +28,10 @@ public class App extends Application
         commandManager.addCommand(new Command("open browser", "https://www.google.com"));
         commandManager.addCommand(new Command("open notepad", "notepad"));
 
+        Image logo  = new Image(
+            getClass().getResourceAsStream("/logo.png"));
+
+
         Label title = new Label("RUBI VOICE APP");
         title.setStyle("-fx-font-size: 25px;  -fx-font-weight: bold; -fx-text-fill: white;");
 
@@ -136,7 +140,8 @@ public class App extends Application
             commandRoot.setPadding(new Insets(30));
             commandRoot.setAlignment(Pos.CENTER);
             commandRoot.setStyle("-fx-background-color: #1E293B;");
-
+            commandStage.getIcons().add(logo);
+            
             Scene commandScene = new Scene(commandRoot, 600, 400);
             commandStage.setScene(commandScene);
             commandStage.show();
@@ -237,8 +242,6 @@ public class App extends Application
 
         stage.setTitle("rubi-voice");
 
-        Image logo  = new Image(
-            getClass().getResourceAsStream("/logo.png"));
 
         stage.getIcons().add(logo);
 
