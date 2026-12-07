@@ -119,6 +119,7 @@ public class App extends Application
             topBar,
             header,
             micButton,
+            demoButton,
             status,
             commandPanel,
             footer
