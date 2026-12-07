@@ -109,8 +109,12 @@ public class App extends Application
 
             Button addCommandButton = new Button("Add Command");
             addCommandButton.setStyle(buttonStyle);
+
             Button deleteCommandButton = new Button("Delete Command");
             deleteCommandButton.setStyle(buttonStyle);
+
+            Button updateCommandButton = new Button("Update Command");
+            updateCommandButton.setStyle(buttonStyle);
 
             addCommandButton.setOnAction(addEvent -> {
                 String name = commandNameInput.getText();
@@ -123,6 +127,22 @@ public class App extends Application
                 commandNameInput.clear();
                 commandActionInput.clear();
             });
+
+            updateCommandButton.setOnAction(updateEvent -> {
+                int index = commandList.getSelectionModel().getSelectedIndex();
+
+                if(index != -1) {
+                    Command command = commandManager.getCommands().get(index);
+
+                    command.setName(commandNameInput.getText());
+                    command.setAction(commandActionInput.getText());
+
+                    commandList.getItems().set(
+                        index,
+                        command.getName() + "->" + command.getAction()
+                    );
+                }
+            })
 
             deleteCommandButton.setOnAction(deleteEvent -> {
                 int selectedIndex = commandList.getSelectionModel().getSelectedIndex();
