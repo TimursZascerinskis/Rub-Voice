@@ -10,11 +10,28 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Button;
+import javafx.scene.control.TextField;
+import com.voiceapp.commands.Command;
+import com.voiceapp.commands.CommandManager;
+
+import java.awt.Desktop;
+import java.net.URI;
+import javafx.scene.control.ListView;
 
 public class App extends Application
 {
     @Override
     public void start(Stage stage){
+        CommandManager commandManager = new CommandManager();
+
+        commandManager.addCommand(new Command("open youtube", "https://www.youtube.com"));
+        commandManager.addCommand(new Command("open browser", "https://www.google.com"));
+        commandManager.addCommand(new Command("open notepad", "notepad"));
+
+        Image logo  = new Image(
+            getClass().getResourceAsStream("/logo.png"));
+
+
         Label title = new Label("RUBI VOICE APP");
         title.setStyle("-fx-font-size: 25px;  -fx-font-weight: bold; -fx-text-fill: white;");
 
@@ -48,8 +65,10 @@ public class App extends Application
         Button micButton = new Button("🎤 Start");
         micButton.setStyle(buttonStyle);
 
-        Button demoButton= new Button("DEMO without microphone");
-        demoButton.setStyle(buttonStyle);
+        TextField commandInput = new TextField();
+        commandInput.setPromptText("Enter a command...");
+        commandInput.setMaxWidth(300);
+        commandInput.setStyle("-fx-background-color: #2f4058");
 
         Label lastCommand = new Label("No commands yet");
         lastCommand.setStyle("-fx-text-fill: white; -fx-font-size: 14px");
@@ -60,6 +79,106 @@ public class App extends Application
         commandPanel.setAlignment(Pos.CENTER);
         commandPanel.setMaxWidth(300);
         commandPanel.setStyle("-fx-background-color: #2f4058; -fx-background-radius: 15px");
+
+
+
+        Button executeButton = new Button("Execute");
+        executeButton.setStyle(buttonStyle);
+
+        Button manageCommandsButton = new Button("Manage Commands");
+        manageCommandsButton.setStyle(buttonStyle);
+
+        manageCommandsButton.setOnAction(event -> {
+            Stage commandStage = new Stage();
+
+            Label windowTitle = new Label("Manage Commands");
+            windowTitle.setStyle("-fx-font-size: 23px; -fx-font-weight: bold; -fx-text-fill: white;");
+
+            ListView<String> commandList = new ListView<>();
+            commandList.setMaxHeight(200);
+            commandList.setMaxWidth(400);
+            //commandList.setStyle("-fx-background-color: #2f4058");
+
+            TextField commandNameInput = new TextField();
+            commandNameInput.setPromptText("Enter command name...");
+            commandNameInput.setStyle("-fx-background-color: #2f4058 ; -fx-text-fill: white;");
+
+            TextField commandActionInput = new TextField();
+            commandActionInput.setPromptText("Enter command action...");
+            commandActionInput.setStyle("-fx-background-color: #2f4058; -fx-text-fill:white;");
+
+            Button addCommandButton = new Button("Add Command");
+            addCommandButton.setStyle(buttonStyle);
+            Button deleteCommandButton = new Button("Delete Command");
+            deleteCommandButton.setStyle(buttonStyle);
+
+            addCommandButton.setOnAction(addEvent -> {
+                String name = commandNameInput.getText();
+                String action = commandActionInput.getText();
+
+                Command newCommand = new Command(name, action);
+                commandManager.addCommand(newCommand);
+                commandList.getItems().add(name + " -> " + action);
+
+                commandNameInput.clear();
+                commandActionInput.clear();
+            });
+
+            deleteCommandButton.setOnAction(deleteEvent -> {
+                int selectedIndex = commandList.getSelectionModel().getSelectedIndex();
+                if (selectedIndex != -1) {
+                    commandManager.removeCommand(
+                        commandManager.getCommands().get(selectedIndex)
+                    );
+                    commandList.getItems().remove(selectedIndex);
+                    }
+            });
+
+            for (Command command : commandManager.getCommands()) {
+                commandList.getItems().add(
+                    command.getName() + " -> " + command.getAction()
+                );
+            }
+
+
+            VBox commandRoot = new VBox(
+                20,
+                windowTitle,
+                commandList,
+                commandNameInput,
+                commandActionInput,
+                addCommandButton,
+                deleteCommandButton
+            );
+            commandRoot.setPadding(new Insets(30));
+            commandRoot.setAlignment(Pos.CENTER);
+            commandRoot.setStyle("-fx-background-color: #1E293B;");
+            commandStage.getIcons().add(logo);
+
+            Scene commandScene = new Scene(commandRoot, 600, 400);
+            commandStage.setScene(commandScene);
+            commandStage.show();
+        });
+
+        executeButton.setOnAction (event -> {
+            String inputCommand = commandInput.getText().toLowerCase();
+            for (Command command : commandManager.getCommands()) {
+                if (command.getName().equalsIgnoreCase(inputCommand)) {
+                    try{
+                        Desktop.getDesktop().browse(new URI(command.getAction()));
+                        status.setText("Executed command: " + command.getName());
+                        lastCommand.setText(command.getName());
+                    }catch(Exception e){
+                        status.setText("Could not execute command");
+                        lastCommand.setText(command.getName());
+                        e.printStackTrace();
+                    }
+                    return;
+                }
+            }
+            status.setText("Command not found!");
+            lastCommand.setText("Last command: Not found");
+        });
 
 
 
@@ -120,6 +239,9 @@ public class App extends Application
             header,
             micButton,
             demoButton,
+            commandInput,
+            executeButton,
+            manageCommandsButton,
             status,
             commandPanel,
             footer
@@ -134,8 +256,6 @@ public class App extends Application
 
         stage.setTitle("rubi-voice");
 
-        Image logo  = new Image(
-            getClass().getResourceAsStream("/logo.png"));
 
         stage.getIcons().add(logo);
 
@@ -149,3 +269,6 @@ public class App extends Application
 }
 //mvn javafx:run
 //style for switch language button
+//update command in Command Manager
+//style list in manage commands window
+//add micrphone and test him
