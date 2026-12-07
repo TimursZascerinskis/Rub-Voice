@@ -109,6 +109,8 @@ public class App extends Application
 
             Button addCommandButton = new Button("Add Command");
             addCommandButton.setStyle(buttonStyle);
+            Button deleteCommandButton = new Button("Delete Command");
+            deleteCommandButton.setStyle(buttonStyle);
 
             addCommandButton.setOnAction(addEvent -> {
                 String name = commandNameInput.getText();
