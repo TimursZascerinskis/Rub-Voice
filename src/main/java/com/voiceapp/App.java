@@ -124,6 +124,16 @@ public class App extends Application
                 commandActionInput.clear();
             });
 
+            deleteCommandButton.setOnAction(deleteEvent -> {
+                int selectedIndex = commandList.getSelectionModel().getSelectedIndex();
+                if (selectedIndex != -1) {
+                    commandManager.removeCommand(
+                        commandManager.getCommands().get(selectedIndex)
+                    );
+                    commandList.getItems().remove(selectedIndex);
+                    }
+            });
+
             for (Command command : commandManager.getCommands()) {
                 commandList.getItems().add(
                     command.getName() + " -> " + command.getAction()
@@ -137,7 +147,8 @@ public class App extends Application
                 commandList,
                 commandNameInput,
                 commandActionInput,
-                addCommandButton
+                addCommandButton,
+                deleteCommandButton
             );
             commandRoot.setPadding(new Insets(30));
             commandRoot.setAlignment(Pos.CENTER);
