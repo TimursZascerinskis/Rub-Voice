@@ -101,11 +101,11 @@ public class App extends Application
 
             TextField commandNameInput = new TextField();
             commandNameInput.setPromptText("Enter command name...");
-            commandNameInput.setStyle("-fx-background-color: #2f4058");
+            commandNameInput.setStyle("-fx-background-color: #2f4058 ; -fx-text-fill: white;");
 
             TextField commandActionInput = new TextField();
             commandActionInput.setPromptText("Enter command action...");
-            commandActionInput.setStyle("-fx-background-color: #2f4058");
+            commandActionInput.setStyle("-fx-background-color: #2f4058; -fx-text-fill:white;");
 
             Button addCommandButton = new Button("Add Command");
             addCommandButton.setStyle(buttonStyle);
