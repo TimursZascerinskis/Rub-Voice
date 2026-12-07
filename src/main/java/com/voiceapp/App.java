@@ -142,7 +142,7 @@ public class App extends Application
                         command.getName() + "->" + command.getAction()
                     );
                 }
-            })
+            });
 
             deleteCommandButton.setOnAction(deleteEvent -> {
                 int selectedIndex = commandList.getSelectionModel().getSelectedIndex();
@@ -259,7 +259,6 @@ public class App extends Application
             topBar,
             header,
             micButton,
-            demoButton,
             commandInput,
             executeButton,
             manageCommandsButton,
@@ -290,6 +289,5 @@ public class App extends Application
 }
 //mvn javafx:run
 //style for switch language button
-//update command in Command Manager
 //style list in manage commands window
 //add micrphone and test him
