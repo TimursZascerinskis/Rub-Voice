@@ -19,6 +19,7 @@ public class Microphone {
 
         microphone = (TargetDataLine) AudioSystem.getLine(info);
         
+        microphone.open(format);
         microphone.start();
     }
 }
