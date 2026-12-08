@@ -68,7 +68,7 @@ public class App extends Application
         TextField commandInput = new TextField();
         commandInput.setPromptText("Enter a command...");
         commandInput.setMaxWidth(300);
-        commandInput.setStyle("-fx-background-color: #2f4058");
+        commandInput.setStyle("-fx-background-color: #2f4058; -fx-text-fill: white;");
 
         Label lastCommand = new Label("No commands yet");
         lastCommand.setStyle("-fx-text-fill: white; -fx-font-size: 14px");
