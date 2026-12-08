@@ -3,7 +3,15 @@ package com.voiceapp.voice;
 public class Microphone {
     private TargetDataLine microphone;
 
-    public void start() Exception {
+    public void start() throws Exception {
+        AudioFormat format = new AudioFormat(
+            16000, 
+            16, 
+            1, 
+            true, 
+            true
+        );
+        
         microphone.start();
     }
 }
