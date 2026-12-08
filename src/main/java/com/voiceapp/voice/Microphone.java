@@ -32,6 +32,7 @@ public class Microphone {
         if (microphone != null) {
             microphone.stop();
             microphone.close();
+            microphone = null;
         }
     }
 }

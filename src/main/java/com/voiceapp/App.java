@@ -23,6 +23,8 @@ import javafx.scene.control.ListView;
 
 public class App extends Application
 {
+    private Microphone microphone = new Microphone();
+
     @Override
     public void start(Stage stage){
         CommandManager commandManager = new CommandManager();
@@ -209,6 +211,8 @@ public class App extends Application
         boolean[] isListening = {false};
         micButton.setOnAction(event -> {
             if(isListening[0] == true){
+
+                microphone.stop();
                 isListening[0] = false;
 
                 status.setText("Press the microphone to start");
@@ -217,6 +221,8 @@ public class App extends Application
                 status.setStyle("-fx-text-fill: green");
                 lastCommand.setText("No commands yet");
             }else{
+
+                microphone.start();
                 isListening[0] = true;
 
                 status.setText("Listening...");

@@ -1,4 +1,2 @@
 com\voiceapp\commands\CommandManager.class
 com\voiceapp\commands\Command.class
-com\voiceapp\voice\Microphone.class
-com\voiceapp\App.class
