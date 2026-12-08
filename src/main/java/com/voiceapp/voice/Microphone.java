@@ -1,5 +1,10 @@
 package com.voiceapp.voice;
 
+import javax.sound.sampled.AudioFormat;
+import javax.sound.sampled.AudioSystem;
+import javax.sound.sampled.DataLine;
+import javax.sound.sampled.TargetDataLine;
+
 public class Microphone {
     private TargetDataLine microphone;
 
