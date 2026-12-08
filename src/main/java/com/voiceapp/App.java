@@ -221,16 +221,20 @@ public class App extends Application
                 status.setStyle("-fx-text-fill: green");
                 lastCommand.setText("No commands yet");
             }else{
+                try{
+                    microphone.start();
+                    isListening[0] = true;
 
-                microphone.start();
-                isListening[0] = true;
+                    status.setText("Listening...");
+                    micButton.setText("🔴 Stop ");
+                    micButton.setStyle(stopStyle);
+                    status.setStyle("-fx-text-fill: lightgray");
+                    lastCommand.setText("Waiting for voice command ...");
 
-                status.setText("Listening...");
-                micButton.setText("🔴 Stop ");
-                micButton.setStyle(stopStyle);
-                status.setStyle("-fx-text-fill: lightgray");
-                lastCommand.setText("Waiting for voice command ...");
-
+                }catch(Exception e){
+                    status.setText("Error starting microphone");
+                    e.printStackTrace();
+                }
             }
 
         });
