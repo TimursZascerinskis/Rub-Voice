@@ -24,6 +24,9 @@ public class Microphone {
     }
 
     public void stop(){
-        
+        if (microphone != null) {
+            microphone.stop();
+            microphone.close();
+        }
     }
 }
