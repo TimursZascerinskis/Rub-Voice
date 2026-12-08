@@ -26,12 +26,15 @@ public class Microphone {
         
         microphone.open(format);
         microphone.start();
+        System.out.println("Microphone started successfully!");
+        System.out.println("Audio format: " + format);
     }
 
     public void stop(){
         if (microphone != null) {
             microphone.stop();
             microphone.close();
+            System.out.println("Microphone stopped!");
             microphone = null;
         }
     }
