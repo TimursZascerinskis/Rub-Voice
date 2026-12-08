@@ -236,7 +236,6 @@ public class App extends Application
                     e.printStackTrace();
                 }
             }
-
         });
 
         Label footer = new Label ("Rubi Voice = 1.0");
