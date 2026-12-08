@@ -11,12 +11,15 @@ import javafx.geometry.Pos;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
+
 import com.voiceapp.commands.Command;
 import com.voiceapp.commands.CommandManager;
+import com.voiceapp.voice.Microphone;
 
 import java.awt.Desktop;
 import java.net.URI;
 import javafx.scene.control.ListView;
+
 
 public class App extends Application
 {
