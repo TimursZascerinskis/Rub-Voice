@@ -22,4 +22,8 @@ public class Microphone {
         microphone.open(format);
         microphone.start();
     }
+
+    public void stop(){
+        
+    }
 }
