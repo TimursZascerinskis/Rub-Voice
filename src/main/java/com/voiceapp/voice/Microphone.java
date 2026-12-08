@@ -11,6 +11,11 @@ public class Microphone {
             true, 
             true
         );
+
+        DataLine.Info info = new DataLine.Info(
+            TargetDataLine.class, 
+            format
+        );
         
         microphone.start();
     }
