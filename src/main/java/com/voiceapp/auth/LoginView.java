@@ -18,6 +18,10 @@ public class LoginView{
         PasswordField passwordField = new PasswordField();
         passwordField.setPromptText("Password");
 
+        Button loginButton = new Button("Login");
+        Button registerButton = new Button(""Create Account)';
+        '
+
     }
 
 }
