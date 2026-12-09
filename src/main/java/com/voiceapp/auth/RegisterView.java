@@ -1,6 +1,6 @@
 package com.voiceapp.auth;
 
-import javafx.geometryInsets;
+import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -11,7 +11,7 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
 public class RegisterView{
-    public Scene createScene(){
+    public Scene createScene(Stage stage){
         Label title = new Label("CREATE ACCOUNT");
         title.setStyle(
             "-fx-font-size: 28px;" +
@@ -58,14 +58,14 @@ public class RegisterView{
 
         registerButton.setStyle(
             "-fx-background-color: #2563EB ;" +
-            "—fx-text-fill: white ;" +
+            "-fx-text-fill: white ;" +
             "-fx-font-weight: bold;"
         );
 
         loginButton.setStyle(
             "-fx-background-color: #475569 ;" +
             "-fx-text-fill: white ;"
-        )
+        );
         VBox layout = new VBox(
             15,
             title,
@@ -81,11 +81,11 @@ public class RegisterView{
         layout.setAlignment(Pos.CENTER);
         layout.setPadding(new Insets(40));
         layout.setMaxWidth(350);
-        layout.setStyle("-fx-background-color: #1E293B");
+        layout.setStyle("-fx-background-color: #1E293B;");
 
         VBox root  =new VBox(layout);
         root.setAlignment(Pos.CENTER);
-        root.setStyle("-fx-background-color: #0F172A");
+        root.setStyle("-fx-background-color: #0F172A;");
         return new Scene(root, 1000, 800);
     }
 }

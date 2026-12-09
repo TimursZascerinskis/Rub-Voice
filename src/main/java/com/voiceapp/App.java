@@ -20,6 +20,8 @@ import java.awt.Desktop;
 import java.net.URI;
 import javafx.scene.control.ListView;
 
+import com.voiceapp.auth.LoginView;
+
 
 public class App extends Application
 {
@@ -27,6 +29,18 @@ public class App extends Application
 
     @Override
     public void start(Stage stage){
+        showLoginScreen(stage);
+    }
+    private void showLoginScreen(Stage stage) {
+
+        LoginView loginView = new LoginView();
+        stage.setTitle("Rubi Voice - Login");
+        stage.getIcons().add(new Image(getClass().getResourceAsStream("/logo.png")));
+        stage.setScene(loginView.createScene(stage));
+        stage.show();
+
+    }
+    private void showMainScreen(Stage stage) {
         CommandManager commandManager = new CommandManager();
 
         commandManager.addCommand(new Command("open youtube", "https://www.youtube.com"));

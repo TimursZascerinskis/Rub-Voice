@@ -1,6 +1,6 @@
 package com.voiceapp.auth;
 
-import javafx.geometryInsets;
+import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -11,12 +11,12 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
 public class LoginView{
-    public Scene createScene(){
+    public Scene createScene(Stage stage){
         Label title = new Label("RUBI VOICE");
         title.setStyle(
-            "-fx-font-size: 30px" +
-            "-fx-font-weight: bold" +
-            "-fx-text-fill: white"
+            "-fx-font-size: 30px;" +
+            "-fx-font-weight: bold;" +
+            "-fx-text-fill: white;"
         );
 
         Label subtitle = new Label("Welcome back!");
