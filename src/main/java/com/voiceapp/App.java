@@ -205,7 +205,11 @@ public class App extends Application
             for (Command command : commandManager.getCommands()) {
                 if (command.getName().equalsIgnoreCase(inputCommand)) {
                     try{
-                        Desktop.getDesktop().browse(new URI(command.getAction()));
+                        if (command.getAction().startsWith("http")) {
+                            Desktop.getDesktop().browse(new URI(command.getAction()));
+                        } else {
+                            new ProcessBuilder(command.getAction()).start();
+                        }   
                         status.setText("Executed command: " + command.getName());
                         lastCommand.setText(command.getName());
                     }catch(Exception e){
