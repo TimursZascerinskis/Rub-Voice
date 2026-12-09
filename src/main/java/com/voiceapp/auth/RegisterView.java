@@ -20,5 +20,16 @@ public class RegisterView{
         Label subtitle = new Label("Join Rubi Voice");
         subtitle.setStyle("-fx-text-fill: lightgray;");
 
+        TextField usernameFied = new TextField();
+        usernameFied.setPromptText("Username");
+
+        TextField emailFied = new TextField();
+        emailFied.setPromptText("Email");
+
+        PasswordField passwordField = new PasswordField();
+        passwordField.setPromptText("Password");
+
+        PasswordField confirmPasswordField = new PasswordField();
+        confirmPasswordField.setPromptText("Confirm Password");
     }
 }
