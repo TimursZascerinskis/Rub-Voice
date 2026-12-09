@@ -77,7 +77,9 @@ public class RegisterView{
         layout.setMaxWidth(350);
         layout.setStyle("-fx-background-color: #1E293B");
 
-        
-
+        VBox root  =new VBox(layout);
+        root.setAlignment(Pos.CENTER);
+        root.setStyle("-fx-background-color: #0F172A");
+        return new Scene(root, 1000, 800);
     }
 }
