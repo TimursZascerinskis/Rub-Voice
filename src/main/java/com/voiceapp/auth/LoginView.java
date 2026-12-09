@@ -8,7 +8,16 @@ public class LoginView{
             "-fx-font-weight: bold" +
             "-fx-text-fill: white"
         );
-        
+
+        Label subtitle = new Label("Welcome back!");
+        subtitle.setStyle("-fx-text-fill: lightgray;");
+
+        TextField usernameFied = new TextField();
+        usernameFied.setPromptText("Username or Email");
+
+        PasswordField passwordField = new PasswordField();
+        passwordField.setPromptText("Password");
+
     }
 
 }
