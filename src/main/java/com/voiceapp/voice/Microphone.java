@@ -10,20 +10,20 @@ public class Microphone {
 
     public void start() throws Exception {
         AudioFormat format = new AudioFormat(
-            16000, 
-            16, 
-            1, 
-            true, 
+            16000,
+            16,
+            1,
+            true,
             true
         );
 
         DataLine.Info info = new DataLine.Info(
-            TargetDataLine.class, 
+            TargetDataLine.class,
             format
         );
 
         microphone = (TargetDataLine) AudioSystem.getLine(info);
-        
+
         microphone.open(format);
         microphone.start();
         System.out.println("Microphone started successfully!");
@@ -38,4 +38,5 @@ public class Microphone {
             microphone = null;
         }
     }
+    
 }
