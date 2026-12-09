@@ -303,5 +303,7 @@ public class App extends Application
 
 //style for switch language button
 //style list in manage commands window
-//sound level indicator 
-// check if microphone is working 
+//sound level indicator
+// check if microphone is working
+//login and registration stage
+//add database
