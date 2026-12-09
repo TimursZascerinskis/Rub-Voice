@@ -41,6 +41,32 @@ public class RegisterView{
             stage.setScene(loginView.createScene(stage));
         });
 
+        registerButton.setOnAction(event -> {
+            String username = usernameFied.getText().trim();
+            String email = emailFied.getText().trim();
+            String password = passwordField.getText();
+            String confirmPassword = confirmPasswordField.getText();
+            if (username.isEmpty() || email.isEmpty() || password.isEmpty() || confirmPassword.isEmpty()) {
+                Alert alert = new Alert(Alert.AlertType.WARNING);
+                alert.setTitle("Registration Error");
+                alert.setHeaderText("Missing Information");
+                alert.setContentText("Please fill in all fields.");
+                alert.showAndWait();
+            } else if (!password.equals(confirmPassword)) {
+                Alert alert = new Alert(Alert.AlertType.ERROR);
+                alert.setTitle("Registration Error");
+                alert.setHeaderText("Password Mismatch");
+                alert.setContentText("Passwords do not match. Please try again.");
+                alert.showAndWait();
+            } else {
+                Alert alert = new Alert(Alert.AlertType.INFORMATION);
+                alert.setTitle("Registration Successful");
+                alert.setHeaderText("Account Created");
+                alert.setContentText("Your account has been created successfully.");
+                alert.showAndWait();
+            }
+        });
+
         String fieldStyle  =
             "-fx-background-color: #334155;" +
             "-fx-text-fill : white;" +
