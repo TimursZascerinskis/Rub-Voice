@@ -60,6 +60,24 @@ public class RegisterView{
             "-fx-background-color: #475569 ;" +
             "-fx-text-fill: white ;"
         )
+        VBox layout = new VBox(
+            15,
+            title,
+            subtitle,
+            usernameFied,
+            emailFied,
+            passwordField,
+            confirmPasswordField,
+            registerButton,
+            loginButton
+        );
+
+        layout.setAlignment(Pos.CENTER);
+        layout.setPadding(new Insets(40));
+        layout.setMaxWidth(350);
+        layout.setStyle("-fx-background-color: #1E293B");
+
+        
 
     }
 }
