@@ -35,5 +35,31 @@ public class RegisterView{
         Button registerButton = new Button("Create Account");
         Button loginButton = new Button("Back to Login");
 
+        String fieldStyle  =
+            "-fx-background-color: #334155;" +
+            "-fx-text-fill : white;" +
+            "-fx-prompt-text-fill: #94A3B8;" +
+            "-fx-background-radius: 8;"
+        ;
+        usernameFied.setStyle(fieldStyle);
+        emailFied.setStyle(fieldStyle);
+        passwordField.setStyle(fieldStyle);
+        confirmPasswordField.setStyle(fieldStyle);
+
+        registerButton.setMaxWidth(Double.MAX_VALUE);
+        loginButton.setMaxWidth(Double.MAX_VALUE);
+
+
+        registerButton.setStyle(
+            "-fx-background-color: #2563EB ;" +
+            "—fx-text-fill: white ;" +
+            "-fx-font-weight: bold;"
+        );
+
+        loginButton.setStyle(
+            "-fx-background-color: #475569 ;" +
+            "-fx-text-fill: white ;"
+        )
+
     }
 }
