@@ -77,6 +77,7 @@ public class RegisterView{
                     } catch (SQLException e) {
                         statusLabel.setText("Error creating account: " + e.getMessage());
                         statusLabel.setStyle("-fx-text-fill: #EF4444;");
+                        System.out.println("Error creating account: " + e.getMessage());
                     }
             }
         });
