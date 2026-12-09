@@ -36,7 +36,7 @@ public class App extends Application
         LoginView loginView = new LoginView();
         stage.setTitle("Rubi Voice - Login");
         stage.getIcons().add(new Image(getClass().getResourceAsStream("/logo.png")));
-        stage.setScene(loginView.createScene(stage));
+        stage.setScene(loginView.createScene(stage, () -> showMainScreen(stage)));
         stage.show();
 
     }

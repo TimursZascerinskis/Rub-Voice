@@ -10,8 +10,15 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+
+import com.voiceapp.database.DatabaseConnection;
+
 public class LoginView{
-    public Scene createScene(Stage stage){
+    public Scene createScene(Stage stage, Runnable onLoginSuccess){
         Label title = new Label("RUBI VOICE");
         title.setStyle(
             "-fx-font-size: 30px;" +
@@ -31,10 +38,47 @@ public class LoginView{
         Button loginButton = new Button("Login");
         Button registerButton = new Button("Create Account");
 
+        Label statusLabel = new Label();
+        statusLabel.setStyle("-fx-text-fill: #EF4444;");
+
         registerButton.setOnAction(event -> {
             RegisterView registerView = new RegisterView();
             stage.setScene(registerView.createScene(stage));
         }); 
+
+        loginButton.setOnAction(event -> {
+            String usernameOrEmail = usernameFied.getText().trim();
+            String password = passwordField.getText();
+
+            if (usernameOrEmail.isEmpty() || password.isEmpty()) {
+                statusLabel.setText("Please fill in all fields.");
+                return;
+            }
+
+            String sql = "SELECT id FROM users WHERE (username = ? OR email = ?) AND password = ?";
+
+            try (Connection connection = DatabaseConnection.getConnection()) {
+                PreparedStatement statement = connection.prepareStatement(sql);
+
+                statement.setString(1, usernameOrEmail);
+                statement.setString(2, usernameOrEmail);
+                statement.setString(3, password);
+
+                ResultSet result = statement.executeQuery();
+
+                if (result.next()) {
+
+                    statusLabel.setText("Login successful!");
+                    onLoginSuccess.run(); 
+                } else {
+                    statusLabel.setText("Invalid username/email or password.");
+                }
+            } catch (SQLException e) {
+                e.printStackTrace();
+                statusLabel.setText("Login error: " + e.getMessage());
+                System.out.println("Login error: " + e.getMessage());
+            }
+        });
 
         loginButton.setMaxWidth(Double.MAX_VALUE);
         registerButton.setMaxWidth(Double.MAX_VALUE);
@@ -67,7 +111,8 @@ public class LoginView{
             usernameFied,
             passwordField,
             loginButton,
-            registerButton
+            registerButton,
+            statusLabel
         );
 
         layout.setAlignment(Pos.CENTER);
