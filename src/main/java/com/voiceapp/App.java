@@ -305,5 +305,5 @@ public class App extends Application
 //style list in manage commands window
 //sound level indicator
 // check if microphone is working
-//login and registration stage
+//login -> register and register->login
 //add database
