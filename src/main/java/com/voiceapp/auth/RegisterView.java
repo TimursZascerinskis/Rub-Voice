@@ -11,6 +11,11 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import javafx.scene.control.Alert;
 
+import com.voiceapp.database.DatabaseConnection;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.SQLException;
+
 public class RegisterView{
     public Scene createScene(Stage stage){
         Label title = new Label("CREATE ACCOUNT");
@@ -37,6 +42,9 @@ public class RegisterView{
         Button registerButton = new Button("Create Account");
         Button loginButton = new Button("Back to Login");
 
+        Label statusLabel = new Label();
+        statusLabel.setStyle("-fx-text-fill: white; -fx-font-size: 14px;");
+
         loginButton.setOnAction(event -> {
             LoginView loginView = new LoginView();
             stage.setScene(loginView.createScene(stage));
@@ -47,24 +55,29 @@ public class RegisterView{
             String email = emailFied.getText().trim();
             String password = passwordField.getText();
             String confirmPassword = confirmPasswordField.getText();
+
             if (username.isEmpty() || email.isEmpty() || password.isEmpty() || confirmPassword.isEmpty()) {
-                Alert alert = new Alert(Alert.AlertType.WARNING);
-                alert.setTitle("Registration Error");
-                alert.setHeaderText("Missing Information");
-                alert.setContentText("Please fill in all fields.");
-                alert.showAndWait();
+                statusLabel.setText("Please fill in all fields.");
+                statusLabel.setStyle("-fx-text-fill: #F59E0B;");
             } else if (!password.equals(confirmPassword)) {
-                Alert alert = new Alert(Alert.AlertType.ERROR);
-                alert.setTitle("Registration Error");
-                alert.setHeaderText("Password Mismatch");
-                alert.setContentText("Passwords do not match. Please try again.");
-                alert.showAndWait();
+                statusLabel.setText("Passwords do not match.");
+                statusLabel.setStyle("-fx-text-fill: #EF4444;");
             } else {
-                Alert alert = new Alert(Alert.AlertType.INFORMATION);
-                alert.setTitle("Registration Successful");
-                alert.setHeaderText("Account Created");
-                alert.setContentText("Your account has been created successfully.");
-                alert.showAndWait();
+                String sql = "INSERT INTO users (username, email, password) VALUES (?, ?, ?)";
+                try (Connection conn = DatabaseConnection.getConnection();
+                        PreparedStatement statement  = conn.prepareStatement(sql)) {
+                        statement.setString(1, username);
+                        statement.setString(2, email);
+                        statement.setString(3, password);
+                        statement.executeUpdate();
+    
+                        statusLabel.setText("Account created successfully!");
+                        statusLabel.setStyle("-fx-text-fill: #10B981;");
+    
+                    } catch (SQLException e) {
+                        statusLabel.setText("Error creating account: " + e.getMessage());
+                        statusLabel.setStyle("-fx-text-fill: #EF4444;");
+                    }
             }
         });
 
@@ -102,7 +115,8 @@ public class RegisterView{
             passwordField,
             confirmPasswordField,
             registerButton,
-            loginButton
+            loginButton,
+            statusLabel
         );
 
         layout.setAlignment(Pos.CENTER);
