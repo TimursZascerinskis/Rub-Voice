@@ -21,6 +21,29 @@ public class LoginView{
         Button loginButton = new Button("Login");
         Button registerButton = new Button("Create Account");
 
+        loginButton.setMaxWidth(Double.MAX_VALUE);
+        registerButton.setMaxWidth(Double.MAX_VALUE);
+
+        String fieldStyle =
+            "-fx-background-color: #334155;" +
+            "-fx-text-fill: white;" +
+            "-fx-prompt-text-fill: lightgray;" +
+            "-fx-background-radius: 8 ;"
+        ;
+
+        usernameFied.setStyle(fieldStyle);
+        passwordField.setStyle(fieldStyle);
+
+        loginButton.setStyle(
+            "-fx-background-color: #2563EB;" +
+            "-fx-text-fill: white ;" +
+            "-fx-font-weight: bold ;"
+        );
+
+        registerButton.setStyle(
+            "-fx-background-color: #475569 ; " +
+            "-fx-text-fill: white;"
+        );
     }
 
 }
