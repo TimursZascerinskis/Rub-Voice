@@ -8,6 +8,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
 
 public class RegisterView{
     public Scene createScene(){
@@ -34,6 +35,11 @@ public class RegisterView{
 
         Button registerButton = new Button("Create Account");
         Button loginButton = new Button("Back to Login");
+
+        loginButton.setOnAction(event -> {
+            LoginView loginView = new LoginView();
+            stage.setScene(loginView.createScene(stage));
+        });
 
         String fieldStyle  =
             "-fx-background-color: #334155;" +

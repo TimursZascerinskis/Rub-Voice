@@ -8,6 +8,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
 
 public class LoginView{
     public Scene createScene(){
@@ -29,6 +30,11 @@ public class LoginView{
 
         Button loginButton = new Button("Login");
         Button registerButton = new Button("Create Account");
+
+        registerButton.setOnAction(event -> {
+            RegisterView registerView = new RegisterView();
+            stage.setScene(registerView.createScene(stage));
+        }); 
 
         loginButton.setMaxWidth(Double.MAX_VALUE);
         registerButton.setMaxWidth(Double.MAX_VALUE);
