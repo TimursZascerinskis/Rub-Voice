@@ -44,6 +44,16 @@ public class LoginView{
             "-fx-background-color: #475569 ; " +
             "-fx-text-fill: white;"
         );
+
+        VBox layout = new VBox(
+            15,
+            title,
+            subtitle,
+            usernameFied,
+            passwordField,
+            loginButton,
+            registerButton
+        );
     }
 
 }
