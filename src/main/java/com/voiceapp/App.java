@@ -11,15 +11,20 @@ import javafx.geometry.Pos;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
+
 import com.voiceapp.commands.Command;
 import com.voiceapp.commands.CommandManager;
+import com.voiceapp.voice.Microphone;
 
 import java.awt.Desktop;
 import java.net.URI;
 import javafx.scene.control.ListView;
 
+
 public class App extends Application
 {
+    private Microphone microphone = new Microphone();
+
     @Override
     public void start(Stage stage){
         CommandManager commandManager = new CommandManager();
@@ -68,7 +73,7 @@ public class App extends Application
         TextField commandInput = new TextField();
         commandInput.setPromptText("Enter a command...");
         commandInput.setMaxWidth(300);
-        commandInput.setStyle("-fx-background-color: #2f4058");
+        commandInput.setStyle("-fx-background-color: #2f4058; -fx-text-fill: white;");
 
         Label lastCommand = new Label("No commands yet");
         lastCommand.setStyle("-fx-text-fill: white; -fx-font-size: 14px");
@@ -142,7 +147,7 @@ public class App extends Application
                         command.getName() + "->" + command.getAction()
                     );
                 }
-            })
+            });
 
             deleteCommandButton.setOnAction(deleteEvent -> {
                 int selectedIndex = commandList.getSelectionModel().getSelectedIndex();
@@ -206,6 +211,8 @@ public class App extends Application
         boolean[] isListening = {false};
         micButton.setOnAction(event -> {
             if(isListening[0] == true){
+
+                microphone.stop();
                 isListening[0] = false;
 
                 status.setText("Press the microphone to start");
@@ -214,16 +221,21 @@ public class App extends Application
                 status.setStyle("-fx-text-fill: green");
                 lastCommand.setText("No commands yet");
             }else{
-                isListening[0] = true;
+                try{
+                    microphone.start();
+                    isListening[0] = true;
 
-                status.setText("Listening...");
-                micButton.setText("🔴 Stop ");
-                micButton.setStyle(stopStyle);
-                status.setStyle("-fx-text-fill: lightgray");
-                lastCommand.setText("Waiting for voice command ...");
+                    status.setText("Listening...");
+                    micButton.setText("🔴 Stop ");
+                    micButton.setStyle(stopStyle);
+                    status.setStyle("-fx-text-fill: lightgray");
+                    lastCommand.setText("Waiting for voice command ...");
 
+                }catch(Exception e){
+                    status.setText("Error starting microphone");
+                    e.printStackTrace();
+                }
             }
-
         });
 
         Label footer = new Label ("Rubi Voice = 1.0");
@@ -259,7 +271,6 @@ public class App extends Application
             topBar,
             header,
             micButton,
-            demoButton,
             commandInput,
             executeButton,
             manageCommandsButton,
@@ -289,6 +300,8 @@ public class App extends Application
     }
 }
 //mvn javafx:run
+
 //style for switch language button
 //style list in manage commands window
-//add micrphone and test him
+//sound level indicator 
+// check if microphone is working 
