@@ -31,5 +31,9 @@ public class RegisterView{
 
         PasswordField confirmPasswordField = new PasswordField();
         confirmPasswordField.setPromptText("Confirm Password");
+
+        Button registerButton = new Button("Create Account");
+        Button loginButton = new Button("Back to Login");
+
     }
 }
