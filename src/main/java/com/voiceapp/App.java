@@ -209,7 +209,7 @@ public class App extends Application
                             Desktop.getDesktop().browse(new URI(command.getAction()));
                         } else {
                             new ProcessBuilder(command.getAction()).start();
-                        }   
+                        }
                         status.setText("Executed command: " + command.getName());
                         lastCommand.setText(command.getName());
                     }catch(Exception e){
@@ -324,4 +324,5 @@ public class App extends Application
 //sound level indicator
 // check if microphone is working
 //database commands
+//
 
