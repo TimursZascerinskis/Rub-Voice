@@ -1,5 +1,11 @@
 package com.voiceapp.commands;
 
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+
 import com.voiceapp.database.DatabaseConnection;
 
 public class CommandDAO {
@@ -19,5 +25,19 @@ public class CommandDAO {
                 }
             }
             return commands;
+    }
+    public void addCommand(int userId, Command command) throws SQLException {
+
+        String sql = "INSERT INTO commands (user_id, command_name, action) VALUES (?, ?, ?)";
+
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setInt(1, userId);
+            statement.setString(2, command.getName());
+            statement.setString(3, command.getAction());
+
+            statement.executeUpdate();
+        }
     }
 }
