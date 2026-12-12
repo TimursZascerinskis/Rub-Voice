@@ -18,6 +18,7 @@ import com.voiceapp.voice.Microphone;
 
 import java.awt.Desktop;
 import java.net.URI;
+import java.sql.SQLException;
 import javafx.scene.control.ListView;
 
 import com.voiceapp.auth.LoginView;
@@ -43,9 +44,15 @@ public class App extends Application
     private void showMainScreen(Stage stage, int userId) {
         CommandManager commandManager = new CommandManager();
 
-        commandManager.addCommand(userId, new Command("open youtube", "https://www.youtube.com"));
-        commandManager.addCommand(userId, new Command("open browser", "https://www.google.com"));
-        commandManager.addCommand(userId, new Command("open notepad", "notepad"));
+        try{
+            if(commandManager.getCommands(userId).isEmpty()){
+                commandManager.addCommand(userId, new Command("open youtube", "https://www.youtube.com"));
+                commandManager.addCommand(userId, new Command("open browser", "https://www.google.com"));
+                commandManager.addCommand(userId, new Command("open notepad", "notepad"));
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
 
         Image logo  = new Image(
             getClass().getResourceAsStream("/logo.png"));
@@ -138,45 +145,63 @@ public class App extends Application
             addCommandButton.setOnAction(addEvent -> {
                 String name = commandNameInput.getText();
                 String action = commandActionInput.getText();
-
                 Command newCommand = new Command(name, action);
-                commandManager.addCommand(userId, newCommand);
-                commandList.getItems().add(name + " -> " + action);
 
-                commandNameInput.clear();
-                commandActionInput.clear();
+                try {
+                    commandManager.addCommand(userId, newCommand);
+                    commandList.getItems().add(name + " -> " + action);
+
+                    commandNameInput.clear();
+                    commandActionInput.clear();
+                } catch (SQLException e) {
+                    e.printStackTrace();
+                }
+
             });
 
             updateCommandButton.setOnAction(updateEvent -> {
                 int index = commandList.getSelectionModel().getSelectedIndex();
 
                 if(index != -1) {
-                    Command command = commandManager.getCommands(userId).get(index);
+                    try {
+                        Command command = commandManager.getCommands(userId).get(index);
 
-                    command.setName(commandNameInput.getText());
-                    command.setAction(commandActionInput.getText());
+                        command.setName(commandNameInput.getText());
+                        command.setAction(commandActionInput.getText());
 
-                    commandList.getItems().set(
-                        index,
-                        command.getName() + "->" + command.getAction()
-                    );
+                        commandManager.updateCommand(command.getId(), command.getName(), command.getAction());
+
+                        commandList.getItems().set(
+                            index,
+                            command.getName() + "->" + command.getAction()
+                        );
+                    } catch (SQLException e) {
+                        e.printStackTrace();
+                    }
+
                 }
             });
 
             deleteCommandButton.setOnAction(deleteEvent -> {
                 int selectedIndex = commandList.getSelectionModel().getSelectedIndex();
                 if (selectedIndex != -1) {
-                    commandManager.removeCommand(
-                        commandManager.getCommands(userId).get(selectedIndex).getId()
-                    );
-                    commandList.getItems().remove(selectedIndex);
+                    try {
+                        int commandId = commandManager.getCommands(userId).get(selectedIndex).getId();
+
+                        commandManager.removeCommand(commandId);
+                        commandList.getItems().remove(selectedIndex);
+                    } catch (SQLException e) {
+                        e.printStackTrace();
                     }
+                }
             });
 
-            for (Command command : commandManager.getCommands(userId)) {
-                commandList.getItems().add(
-                    command.getName() + " -> " + command.getAction()
-                );
+            try {
+                for (Command command : commandManager.getCommands(userId)) {
+                    commandList.getItems().add(command.getName() + " -> " + command.getAction());
+                }
+            } catch (SQLException e) {
+                e.printStackTrace();
             }
 
 
@@ -202,26 +227,31 @@ public class App extends Application
 
         executeButton.setOnAction (event -> {
             String inputCommand = commandInput.getText().toLowerCase();
-            for (Command command : commandManager.getCommands(userId)) {
-                if (command.getName().equalsIgnoreCase(inputCommand)) {
-                    try{
-                        if (command.getAction().startsWith("http")) {
-                            Desktop.getDesktop().browse(new URI(command.getAction()));
-                        } else {
-                            new ProcessBuilder(command.getAction()).start();
+            try {
+                for (Command command : commandManager.getCommands(userId)) {
+                    if (command.getName().equalsIgnoreCase(inputCommand)) {
+                        try{
+                            if (command.getAction().startsWith("http")) {
+                                Desktop.getDesktop().browse(new URI(command.getAction()));
+                            } else {
+                                new ProcessBuilder(command.getAction()).start();
+                            }
+                            status.setText("Executed command: " + command.getName());
+                            lastCommand.setText(command.getName());
+                        }catch(Exception e){
+                            status.setText("Could not execute command");
+                            lastCommand.setText(command.getName());
+                            e.printStackTrace();
                         }
-                        status.setText("Executed command: " + command.getName());
-                        lastCommand.setText(command.getName());
-                    }catch(Exception e){
-                        status.setText("Could not execute command");
-                        lastCommand.setText(command.getName());
-                        e.printStackTrace();
+                        return;
                     }
-                    return;
                 }
-            }
             status.setText("Command not found!");
             lastCommand.setText("Last command: Not found");
+            }catch (SQLException e) {
+                status.setText("Database error");
+                e.printStackTrace();
+            }
         });
 
 
