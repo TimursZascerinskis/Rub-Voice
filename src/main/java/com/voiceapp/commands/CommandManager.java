@@ -1,23 +1,27 @@
 package com.voiceapp.commands;
+
 import java.util.ArrayList;
+import java.qsl.SQLException;
 
 public class CommandManager {
-    private ArrayList<Command> commands = new ArrayList<>();
+    private CommandDAO commandDAO = new CommandDAO();
     // CREATE
-    public void addCommand(Command command) {
-        commands.add(command);
+    public void addCommand(int userId, Command command) throws SQLException {
+        commandDAO.addCommand(userId, command);
     }
     // READ
-    public ArrayList<Command> getCommands() {
-        return commands;
+    public ArrayList<Command> getCommands(int userId) throws SQLException {
+        return commandDAO.getCommands(userId);
     }
     // UPDATE
-    public void updateCommand(Command command, String newName, String newAction) {
+    public void updateCommand(int commandId, String newName, String newAction) throws SQLException {
+        commandDAO.updateCommand(commandId, newName, newAction);
+
         command.setName(newName);
         command.setAction(newAction);
     }
     // DELETE
-    public void removeCommand(Command command) {
-        commands.remove(command);
+    public void removeCommand(int commandId) throws SQLException {
+        commandDAO.deleteCommand(commandId);
     }
 }
