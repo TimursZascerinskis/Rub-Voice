@@ -43,16 +43,16 @@ public class CommandDAO {
 
     public void updateCommand(int commandId, String name, String action) throws SQLException {
 
-    String sql = "UPDATE commands SET command_name = ?, action = ? WHERE id = ?";
+        String sql = "UPDATE commands SET command_name = ?, action = ? WHERE id = ?";
 
-    try (Connection connection = DatabaseConnection.getConnection();
-         PreparedStatement statement = connection.prepareStatement(sql)) {
+        try (Connection connection = DatabaseConnection.getConnection();
+            PreparedStatement statement = connection.prepareStatement(sql)) {
 
-        statement.setString(1, name);
-        statement.setString(2, action);
-        statement.setInt(3, commandId);
+            statement.setString(1, name);
+            statement.setString(2, action);
+            statement.setInt(3, commandId);
 
-        statement.executeUpdate();
-    }
+            statement.executeUpdate();
+        }
     }
 }
