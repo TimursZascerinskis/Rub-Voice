@@ -55,4 +55,17 @@ public class CommandDAO {
             statement.executeUpdate();
         }
     }
+
+    public void deleteCommand(int commandId) throws SQLException {
+
+        String sql = "DELETE FROM commands WHERE id = ?";
+
+        try (Connection connection = DatabaseConnection.getConnection();
+            PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setInt(1, commandId);
+
+            statement.executeUpdate();
+        }
+    }
 }
