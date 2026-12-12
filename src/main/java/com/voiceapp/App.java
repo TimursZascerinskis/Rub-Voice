@@ -316,7 +316,7 @@ public class App extends Application
     {
         launch(args);
     }
-}
+} 
 //mvn javafx:run
 
 //style for switch language button
