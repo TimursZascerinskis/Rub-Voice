@@ -1,7 +1,3 @@
-com\voiceapp\auth\LoginView.class
 com\voiceapp\commands\CommandManager.class
 com\voiceapp\commands\Command.class
-com\voiceapp\database\DatabaseConnection.class
-com\voiceapp\auth\RegisterView.class
-com\voiceapp\voice\Microphone.class
-com\voiceapp\App.class
+com\voiceapp\commands\CommandDAO.class

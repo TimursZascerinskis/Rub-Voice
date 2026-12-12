@@ -14,11 +14,12 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.function.IntConsumer;
 
 import com.voiceapp.database.DatabaseConnection;
 
 public class LoginView{
-    public Scene createScene(Stage stage, Runnable onLoginSuccess){
+    public Scene createScene(Stage stage, IntConsumer onLoginSuccess){
         Label title = new Label("RUBI VOICE");
         title.setStyle(
             "-fx-font-size: 30px;" +
@@ -68,8 +69,9 @@ public class LoginView{
 
                 if (result.next()) {
 
+                    int userId = result.getInt("id");
                     statusLabel.setText("Login successful!");
-                    onLoginSuccess.run(); 
+                    onLoginSuccess.accept(userId);
                 } else {
                     statusLabel.setText("Invalid username/email or password.");
                 }

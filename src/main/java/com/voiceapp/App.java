@@ -36,16 +36,16 @@ public class App extends Application
         LoginView loginView = new LoginView();
         stage.setTitle("Rubi Voice - Login");
         stage.getIcons().add(new Image(getClass().getResourceAsStream("/logo.png")));
-        stage.setScene(loginView.createScene(stage, () -> showMainScreen(stage)));
+        stage.setScene(loginView.createScene(stage, userId -> showMainScreen(stage, userId)));
         stage.show();
 
     }
-    private void showMainScreen(Stage stage) {
+    private void showMainScreen(Stage stage, int userId) {
         CommandManager commandManager = new CommandManager();
 
-        commandManager.addCommand(new Command("open youtube", "https://www.youtube.com"));
-        commandManager.addCommand(new Command("open browser", "https://www.google.com"));
-        commandManager.addCommand(new Command("open notepad", "notepad"));
+        commandManager.addCommand(userId, new Command("open youtube", "https://www.youtube.com"));
+        commandManager.addCommand(userId, new Command("open browser", "https://www.google.com"));
+        commandManager.addCommand(userId, new Command("open notepad", "notepad"));
 
         Image logo  = new Image(
             getClass().getResourceAsStream("/logo.png"));
@@ -140,7 +140,7 @@ public class App extends Application
                 String action = commandActionInput.getText();
 
                 Command newCommand = new Command(name, action);
-                commandManager.addCommand(newCommand);
+                commandManager.addCommand(userId, newCommand);
                 commandList.getItems().add(name + " -> " + action);
 
                 commandNameInput.clear();
@@ -151,7 +151,7 @@ public class App extends Application
                 int index = commandList.getSelectionModel().getSelectedIndex();
 
                 if(index != -1) {
-                    Command command = commandManager.getCommands().get(index);
+                    Command command = commandManager.getCommands(userId).get(index);
 
                     command.setName(commandNameInput.getText());
                     command.setAction(commandActionInput.getText());
@@ -167,13 +167,13 @@ public class App extends Application
                 int selectedIndex = commandList.getSelectionModel().getSelectedIndex();
                 if (selectedIndex != -1) {
                     commandManager.removeCommand(
-                        commandManager.getCommands().get(selectedIndex)
+                        commandManager.getCommands(userId).get(selectedIndex).getId()
                     );
                     commandList.getItems().remove(selectedIndex);
                     }
             });
 
-            for (Command command : commandManager.getCommands()) {
+            for (Command command : commandManager.getCommands(userId)) {
                 commandList.getItems().add(
                     command.getName() + " -> " + command.getAction()
                 );
@@ -202,7 +202,7 @@ public class App extends Application
 
         executeButton.setOnAction (event -> {
             String inputCommand = commandInput.getText().toLowerCase();
-            for (Command command : commandManager.getCommands()) {
+            for (Command command : commandManager.getCommands(userId)) {
                 if (command.getName().equalsIgnoreCase(inputCommand)) {
                     try{
                         if (command.getAction().startsWith("http")) {

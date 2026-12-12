@@ -1,7 +1,7 @@
 package com.voiceapp.commands;
 
 import java.util.ArrayList;
-import java.qsl.SQLException;
+import java.sql.SQLException;
 
 public class CommandManager {
     private CommandDAO commandDAO = new CommandDAO();
@@ -16,9 +16,6 @@ public class CommandManager {
     // UPDATE
     public void updateCommand(int commandId, String newName, String newAction) throws SQLException {
         commandDAO.updateCommand(commandId, newName, newAction);
-
-        command.setName(newName);
-        command.setAction(newAction);
     }
     // DELETE
     public void removeCommand(int commandId) throws SQLException {

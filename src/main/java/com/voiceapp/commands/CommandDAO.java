@@ -22,7 +22,7 @@ public class CommandDAO {
                     String action = resultSet.getString("action");
 
                     int id = resultSet.getInt("id");
-                    commaands.add(new Command(id, name, action));
+                    commands.add(new Command(id, name, action));
                 }
             }
             return commands;
