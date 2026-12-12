@@ -21,7 +21,8 @@ public class CommandDAO {
                     String name = resultSet.getString("command_name");
                     String action = resultSet.getString("action");
 
-                    commands.add(new Command(name, action));
+                    int id = resultSet.getInt("id");
+                    commaands.add(new Command(id, name, action));
                 }
             }
             return commands;
