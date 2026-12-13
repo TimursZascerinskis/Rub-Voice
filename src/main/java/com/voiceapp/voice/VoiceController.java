@@ -1,11 +1,19 @@
 package com.voiceapp.voice;
 
+import java.util.function.Consumer;
+
+
 public class VoiceController {
     private Microphone microphone;
     private SpeechRecognizer speechRecognizer;
     private Thread recognitionThread;
+    private Consumer<String> commandHandler;
 
     private volatile boolean running = false;
+
+    public void setCommandHandler(Consumer<String> commandHandler) {
+        this.commandHandler = commandHandler;
+    }
 
     public void start() throws Exception {
 
@@ -36,6 +44,10 @@ public class VoiceController {
 
                         if (!result.isBlank()) {
                             System.out.println("Recognized: " + result);
+
+                            if(commandHandler != null){
+                                commandHandler.accept(result);
+                            }
                         }
                     }
 
