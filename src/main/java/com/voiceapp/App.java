@@ -270,6 +270,13 @@ public class App extends Application
                 lastCommand.setText("No commands yet");
             }else{
                 try{
+                    voiceController.setCommandHandler(recognizedText -> {
+                        javafx.application.Platform.runLater(() -> {
+                            commandInput.setText(recognizedText);
+                            executeButton.fire();
+                        });
+                    });
+
                     voiceController.start();
                     isListening[0] = true;
 
