@@ -38,5 +38,9 @@ public class Microphone {
             microphone = null;
         }
     }
+
+    public int read(byte[] buffer) {
+        return microphone.read(buffer, 0, buffer.length);
+    }
     
 }
