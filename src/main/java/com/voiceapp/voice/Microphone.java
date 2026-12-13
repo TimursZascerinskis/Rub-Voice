@@ -14,7 +14,7 @@ public class Microphone {
             16,
             1,
             true,
-            true
+            false
         );
 
         DataLine.Info info = new DataLine.Info(
