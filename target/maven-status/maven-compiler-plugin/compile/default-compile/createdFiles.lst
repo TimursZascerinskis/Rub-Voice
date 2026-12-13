@@ -4,5 +4,6 @@ com\voiceapp\commands\Command.class
 com\voiceapp\commands\CommandDAO.class
 com\voiceapp\database\DatabaseConnection.class
 com\voiceapp\auth\RegisterView.class
+com\voiceapp\voice\SpeechRecognizer.class
 com\voiceapp\voice\Microphone.class
 com\voiceapp\App.class
