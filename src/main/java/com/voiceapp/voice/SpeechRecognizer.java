@@ -13,9 +13,28 @@ public class SpeechRecognizer {
     }
     public String recognize(byte[] audioData, int length){
         if(recognizer.acceptWaveForm(audioData, length)) {
-            return recognizer.getResult();
+            String result = recognizer.getResult();
+
+            String marker =  "\"text\" : \"";
+            int start = result.indexOf(marker);
+
+            if ( start == -1){
+                return "";
+            }
+
+            start += marker.length();
+
+            int end = result.indexOf("\"", start);
+
+            if( end == -1 ){
+                return "";
+            }
+            return result.substring(start,end);
+
         }
-        return recognizer.getPartialResult();
+        
+        return "";
+
     }
     
 }

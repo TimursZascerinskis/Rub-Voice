@@ -33,8 +33,8 @@ public class VoiceController {
                             bytesRead
                         );
 
-                        // Выводим только завершённые фразы
-                        if (result.contains("\"text\"")) {
+
+                        if (!result.isBlank()) {
                             System.out.println("Recognized: " + result);
                         }
                     }
