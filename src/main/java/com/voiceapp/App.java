@@ -14,7 +14,7 @@ import javafx.scene.control.TextField;
 
 import com.voiceapp.commands.Command;
 import com.voiceapp.commands.CommandManager;
-import com.voiceapp.voice.Microphone;
+import com.voiceapp.voice.VoiceController;
 
 import java.awt.Desktop;
 import java.net.URI;
@@ -26,7 +26,7 @@ import com.voiceapp.auth.LoginView;
 
 public class App extends Application
 {
-    private Microphone microphone = new Microphone();
+    private VoiceController voiceController = new VoiceController();
 
     @Override
     public void start(Stage stage){
@@ -260,7 +260,7 @@ public class App extends Application
         micButton.setOnAction(event -> {
             if(isListening[0] == true){
 
-                microphone.stop();
+                voiceController.stop();
                 isListening[0] = false;
 
                 status.setText("Press the microphone to start");
@@ -270,7 +270,7 @@ public class App extends Application
                 lastCommand.setText("No commands yet");
             }else{
                 try{
-                    microphone.start();
+                    voiceController.start();
                     isListening[0] = true;
 
                     status.setText("Listening...");
