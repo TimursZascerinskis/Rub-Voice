@@ -21,5 +21,17 @@ public class CommandTest {
         assertEquals("open browser", command.getName());
         assertEquals("https://www.google.com", command.getAction());
     }
+    @Test
+    public void testUpdateCommand() {
+        Command command = new Command(1, "open youtube", "https://www.youtube.com");
+
+        command.setName("open github");
+        command.setAction("https://github.com");
+        command.setId(2);
+
+        assertEquals(2, command.getId());
+        assertEquals("open github", command.getName());
+        assertEquals("https://github.com", command.getAction());
+    }
     
 }
