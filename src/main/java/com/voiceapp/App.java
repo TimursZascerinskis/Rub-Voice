@@ -326,8 +326,6 @@ public class App extends Application
             topBar,
             header,
             micButton,
-            commandInput,
-            executeButton,
             manageCommandsButton,
             status,
             commandPanel,
