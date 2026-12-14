@@ -35,3 +35,5 @@ public class CommandTest {
     }
     
 }
+
+//mvn test
