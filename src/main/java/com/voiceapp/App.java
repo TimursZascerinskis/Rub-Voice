@@ -55,64 +55,46 @@ public class App extends Application
         }
 
         Image logo  = new Image(
-            getClass().getResourceAsStream("/logo.png"));
+            getClass().getResourceAsStream("/images/logo.png"));
 
 
         Label title = new Label("RUBI VOICE APP");
-        title.setStyle("-fx-font-size: 25px;  -fx-font-weight: bold; -fx-text-fill: white;");
+        title.getStyleClass().add("title");
 
         Label subtitle = new Label("Voice Assistant");
-        subtitle.setStyle("-fx-font-size: 15px; -fx-text-fill: lightgray;");
+        subtitle.getStyleClass().add("subtitle");
 
         VBox header  = new VBox(5, title, subtitle);
 
         Label status = new Label("Press the microphone to start");
-        status.setStyle("-fx-font-size: 13; -fx-text-fill: lightgray");
+        status.getStyleClass().add("status");
 
-        String buttonStyle =
-            "-fx-background-color: #2563EB;"+
-            "-fx-text-fill: white;"+
-            "-fx-font-weight: bold;"+
-            "-fx-background-radius: 25px;"+
-            "-fx-font-size: 16px;"+
-            "-fx-padding: 15px 35px;"+
-            "-fx-cursor: hand;"
-        ;
-        String stopStyle =
-            "-fx-background-color: #DC2626;"+
-            "-fx-text-fill: white;"+
-            "-fx-font-weight: bold;"+
-            "-fx-background-radius: 25px;"+
-            "-fx-font-size: 16px;"+
-            "-fx-padding: 15px 35px;"+
-            "-fx-cursor: hand;"
-        ;
 
         Button micButton = new Button("🎤 Start");
-        micButton.setStyle(buttonStyle);
+        micButton.getStyleClass().add("main-button");
 
         TextField commandInput = new TextField();
         commandInput.setPromptText("Enter a command...");
         commandInput.setMaxWidth(300);
-        commandInput.setStyle("-fx-background-color: #2f4058; -fx-text-fill: white;");
+        commandInput.getStyleClass().add("command-input");
 
         Label lastCommand = new Label("No commands yet");
-        lastCommand.setStyle("-fx-text-fill: white; -fx-font-size: 14px");
+        lastCommand.getStyleClass().add("last-command");
 
         VBox commandPanel = new VBox(10, new Label("LAST COMMAND"), lastCommand);
 
         commandPanel.setPadding(new Insets(20));
         commandPanel.setAlignment(Pos.CENTER);
         commandPanel.setMaxWidth(300);
-        commandPanel.setStyle("-fx-background-color: #2f4058; -fx-background-radius: 15px");
+        commandPanel.getStyleClass().add("command-panel");
 
 
 
         Button executeButton = new Button("Execute");
-        executeButton.setStyle(buttonStyle);
+        executeButton.getStyleClass().add("main-button");
 
         Button manageCommandsButton = new Button("Manage Commands");
-        manageCommandsButton.setStyle(buttonStyle);
+        manageCommandsButton.getStyleClass().add("main-button");
 
         manageCommandsButton.setOnAction(event -> {
             Stage commandStage = new Stage();
@@ -134,13 +116,13 @@ public class App extends Application
             commandActionInput.setStyle("-fx-background-color: #2f4058; -fx-text-fill:white;");
 
             Button addCommandButton = new Button("Add Command");
-            addCommandButton.setStyle(buttonStyle);
+            addCommandButton.getStyleClass().add("main-button");
 
             Button deleteCommandButton = new Button("Delete Command");
-            deleteCommandButton.setStyle(buttonStyle);
+            deleteCommandButton.getStyleClass().add("main-button");
 
             Button updateCommandButton = new Button("Update Command");
-            updateCommandButton.setStyle(buttonStyle);
+            updateCommandButton.getStyleClass().add("main-button");
 
             addCommandButton.setOnAction(addEvent -> {
                 String name = commandNameInput.getText();
@@ -265,7 +247,8 @@ public class App extends Application
 
                 status.setText("Press the microphone to start");
                 micButton.setText("🎤 Start");
-                micButton.setStyle(buttonStyle);
+                micButton.getStyleClass().remove("stop-button");
+                micButton.getStyleClass().add("main-button");
                 status.setStyle("-fx-text-fill: green");
                 lastCommand.setText("No commands yet");
             }else{
@@ -282,7 +265,8 @@ public class App extends Application
 
                     status.setText("Listening...");
                     micButton.setText("🔴 Stop ");
-                    micButton.setStyle(stopStyle);
+                    micButton.getStyleClass().remove("main-button");
+                    micButton.getStyleClass().add("stop-button");
                     status.setStyle("-fx-text-fill: lightgray");
                     lastCommand.setText("Waiting for voice command ...");
 
@@ -294,7 +278,7 @@ public class App extends Application
         });
 
         Label footer = new Label ("Rubi Voice = 1.0");
-        footer.setStyle("-fx-text-fill: lightgray; -fx-font-size: 10px;");
+        footer.getStyleClass().add("footer");
 
         ComboBox<String> languageSelector = new ComboBox<>();
         languageSelector.getItems().add("English");
@@ -335,9 +319,13 @@ public class App extends Application
         root.setAlignment(Pos.CENTER);
         header.setAlignment(Pos.CENTER);
 
-        root.setStyle("-fx-background-color: #1E293B;");
+
 
         Scene scene = new Scene(root, 1000, 800);
+
+        scene.getStylesheets().add(
+            getClass().getResource("/css/style.css").toExternalForm()
+        );
 
         stage.setTitle("rubi-voice");
 

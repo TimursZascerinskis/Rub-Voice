@@ -1,0 +1,59 @@
+.root {
+    -fx-background-color: #1E293B;
+}
+
+.title {
+    -fx-font-size: 25px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.subtitle {
+    -fx-font-size: 15px;
+    -fx-text-fill: lightgray;
+}
+
+.status {
+    -fx-font-size: 13px;
+    -fx-text-fill: lightgray;
+}
+
+.main-button {
+    -fx-background-color: #2563EB;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 25px;
+    -fx-font-size: 16px;
+    -fx-padding: 15px 35px;
+    -fx-cursor: hand;
+}
+
+.stop-button {
+    -fx-background-color: #DC2626;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 25px;
+    -fx-font-size: 16px;
+    -fx-padding: 15px 35px;
+    -fx-cursor: hand;
+}
+
+.command-input {
+    -fx-background-color: #2f4058;
+    -fx-text-fill: white;
+}
+
+.command-panel {
+    -fx-background-color: #2f4058;
+    -fx-background-radius: 15px;
+}
+
+.last-command {
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+}
+
+.footer {
+    -fx-text-fill: lightgray;
+    -fx-font-size: 10px;
+}
