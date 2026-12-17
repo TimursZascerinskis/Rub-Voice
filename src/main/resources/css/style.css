@@ -130,3 +130,15 @@
 .auth-status {
     -fx-font-size: 14px;
 }
+
+.auth-status-warning {
+    -fx-text-fill: #F59E0B;
+}
+
+.auth-status-error {
+    -fx-text-fill: #EF4444;
+}
+
+.auth-status-success {
+    -fx-text-fill: #10B981;
+}
