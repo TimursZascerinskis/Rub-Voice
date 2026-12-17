@@ -5,6 +5,7 @@ import com.voiceapp.commands.Command;
 import com.voiceapp.commands.CommandManager;
 import com.voiceapp.commands.CommandExecutor;
 import com.voiceapp.voice.VoiceController;
+import com.voiceapp.events.LanguageEventHandler;
 
 import javafx.application.Platform;
 import javafx.geometry.Insets;
@@ -70,7 +71,9 @@ public class MainView {
         Label lastCommand = new Label("No commands yet");
         lastCommand.getStyleClass().add("last-command");
 
-        VBox commandPanel = new VBox(10, new Label("LAST COMMAND"), lastCommand);
+        Label lastCommandTitle = new Label("LAST COMMAND");
+
+        VBox commandPanel = new VBox(10, lastCommandTitle, lastCommand);
 
         commandPanel.setPadding(new Insets(20));
         commandPanel.setAlignment(Pos.CENTER);
@@ -165,19 +168,21 @@ public class MainView {
         languageSelector.getItems().add("Latviešu");
         languageSelector.setValue("English");
 
+        LanguageEventHandler languageHandler = new LanguageEventHandler();
+
         languageSelector.setOnAction(event -> {
-            if(languageSelector.getValue().equals("English")){
-                title.setText("RUBI VOICE APP");
-                subtitle.setText("Voice Assistant");
-                status.setText("Press the microphone to start");
-                lastCommand.setText("No commands yet");
-            }
-            else if(languageSelector.getValue().equals("Latviešu")){
-                title.setText("RUBI VOICE APP");
-                subtitle.setText("Balss asistents");
-                status.setText("Nospiediet mikrofonu, lai sāktu");
-                lastCommand.setText("Pagaidām nav komandu");
-            }
+            languageHandler.handleLanguageChange(
+                languageSelector.getValue(),
+                title,
+                subtitle,
+                status,
+                lastCommand,
+                lastCommandTitle,
+                micButton,
+                manageCommandsButton,
+                executeButton,
+                commandInput
+            );
         });
 
         VBox topBar = new VBox(languageSelector);
