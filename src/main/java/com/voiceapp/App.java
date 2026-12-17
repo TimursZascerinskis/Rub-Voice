@@ -15,9 +15,9 @@ import javafx.scene.control.TextField;
 import com.voiceapp.commands.Command;
 import com.voiceapp.commands.CommandManager;
 import com.voiceapp.voice.VoiceController;
+import com.voiceapp.commands.CommandExecutor;
 
-import java.awt.Desktop;
-import java.net.URI;
+
 import java.sql.SQLException;
 import javafx.scene.control.ListView;
 
@@ -43,6 +43,7 @@ public class App extends Application
     }
     private void showMainScreen(Stage stage, int userId) {
         CommandManager commandManager = new CommandManager();
+        CommandExecutor commandExecutor = new CommandExecutor();
 
         try{
             if(commandManager.getCommands(userId).isEmpty()){
@@ -213,14 +214,11 @@ public class App extends Application
                 for (Command command : commandManager.getCommands(userId)) {
                     if (command.getName().equalsIgnoreCase(inputCommand)) {
                         try{
-                            if (command.getAction().startsWith("http")) {
-                                Desktop.getDesktop().browse(new URI(command.getAction()));
-                            } else {
-                                new ProcessBuilder(command.getAction()).start();
-                            }
+                            commandExecutor.execute(command);
+                            
                             status.setText("Executed command: " + command.getName());
                             lastCommand.setText(command.getName());
-                        }catch(Exception e){
+                        } catch (Exception e) {
                             status.setText("Could not execute command");
                             lastCommand.setText(command.getName());
                             e.printStackTrace();
