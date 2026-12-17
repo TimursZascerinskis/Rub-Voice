@@ -46,7 +46,7 @@ public class LoginView{
 
         registerButton.setOnAction(event -> {
             RegisterView registerView = new RegisterView();
-            stage.setScene(registerView.createScene(stage));
+            stage.setScene(registerView.createScene(stage, onLoginSuccess));
         }); 
 
         loginButton.setOnAction(event -> {

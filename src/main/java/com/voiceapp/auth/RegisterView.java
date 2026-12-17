@@ -12,11 +12,12 @@ import javafx.stage.Stage;
 
 import com.voiceapp.sql.AuthDAO;
 import java.sql.SQLException;
+import java.util.function.IntConsumer;
 
 public class RegisterView{
     private final AuthDAO authDAO = new AuthDAO();
     
-    public Scene createScene(Stage stage){
+    public Scene createScene(Stage stage, IntConsumer onLoginSuccess) {
         Label title = new Label("CREATE ACCOUNT");
         title.getStyleClass().add("auth-title");
 
@@ -52,7 +53,7 @@ public class RegisterView{
 
         loginButton.setOnAction(event -> {
             LoginView loginView = new LoginView();
-            stage.setScene(loginView.createScene(stage, userId -> {}));
+            stage.setScene(loginView.createScene(stage, onLoginSuccess));
         });
 
         registerButton.setOnAction(event -> {
