@@ -1,7 +1,6 @@
 
 package com.voiceapp.ui;
 
-import com.voiceapp.commands.Command;
 import com.voiceapp.commands.CommandManager;
 import com.voiceapp.voice.VoiceController;
 import com.voiceapp.events.LanguageEventHandler;
@@ -130,12 +129,12 @@ public class MainView {
                 title,
                 subtitle,
                 status,
-                lastCommand,
                 lastCommandTitle,
                 micButton,
                 manageCommandsButton,
                 executeButton,
-                commandInput
+                commandInput,
+                microphoneHandler.isListening()
             );
         });
 

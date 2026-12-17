@@ -11,32 +11,33 @@ public class LanguageEventHandler {
         Label title,
         Label subtitle,
         Label status,
-        Label lastCommand,
         Label lastCommandTitle,
         Button micButton,
         Button manageCommandsButton,
         Button executeButton,
-        TextField commandInput
+        TextField commandInput,
+        boolean isListening
     ) {
-
-        if (language.equals("English")) {
+        if ("English".equals(language)) {
             title.setText("RUBI VOICE APP");
             subtitle.setText("Voice Assistant");
-            status.setText("Press the microphone to start");
-            lastCommand.setText("No commands yet");
+
+            status.setText(isListening ? "Listening..." : "Press the microphone to start");
+            micButton.setText(isListening ? "🔴 Stop" : "🎤 Start");
+
             lastCommandTitle.setText("LAST COMMAND");
-            micButton.setText("🎤 Start");
             manageCommandsButton.setText("Manage Commands");
             executeButton.setText("Execute");
             commandInput.setPromptText("Enter a command...");
 
-        } else if (language.equals("Latviešu")) {
+        } else if ("Latviešu".equals(language)) {
             title.setText("RUBI VOICE APP");
             subtitle.setText("Balss asistents");
-            status.setText("Nospiediet mikrofonu, lai sāktu");
-            lastCommand.setText("Pagaidām nav komandu");
+
+            status.setText(isListening ? "Klausās..." : "Nospiediet mikrofonu, lai sāktu");
+            micButton.setText(isListening ? "🔴 Apturēt" : "🎤 Sākt");
+
             lastCommandTitle.setText("PĒDĒJĀ KOMANDA");
-            micButton.setText("🎤 Sākt");
             manageCommandsButton.setText("Pārvaldīt komandas");
             executeButton.setText("Izpildīt");
             commandInput.setPromptText("Ievadiet komandu...");

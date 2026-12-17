@@ -20,7 +20,7 @@ public class CommandEventHandler {
     ) {
         try {
             for (Command command : commandManager.getCommands(userId)) {
-                if (command.getName().equalsIgnoreCase(inputCommand)) {
+                if (command.getName().equalsIgnoreCase(inputCommand.trim())) {
                     try {
                         commandExecutor.execute(command);
 
@@ -38,7 +38,7 @@ public class CommandEventHandler {
             }
             status.setText("Command not found!");
             lastCommand.setText("Last command: Not found");
-            
+
         } catch (SQLException e) {
             status.setText("Database error");
             e.printStackTrace();

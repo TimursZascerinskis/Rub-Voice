@@ -15,7 +15,7 @@ public class MicrophoneEventHandler {
     public MicrophoneEventHandler(VoiceController voiceController) {
         this.voiceController = voiceController;
     }
-    
+
     public void handleMicrophone(
         Button micButton,
         Label status,
@@ -65,5 +65,8 @@ public class MicrophoneEventHandler {
                 e.printStackTrace();
             }
         }   
+    }
+    public boolean isListening() {
+        return isListening;
     }
 }
