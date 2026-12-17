@@ -6,8 +6,8 @@ import com.voiceapp.commands.CommandManager;
 import com.voiceapp.voice.VoiceController;
 import com.voiceapp.events.LanguageEventHandler;
 import com.voiceapp.events.CommandEventHandler;
+import com.voiceapp.events.MicrophoneEventHandler;
 
-import javafx.application.Platform;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -33,6 +33,7 @@ public class MainView {
 
         CommandManager commandManager = new CommandManager();
         CommandEventHandler commandHandler = new CommandEventHandler();
+        MicrophoneEventHandler microphoneHandler = new MicrophoneEventHandler(voiceController);
 
         try{
             if(commandManager.getCommands(userId).isEmpty()){
@@ -106,43 +107,15 @@ public class MainView {
 
 
 
-        boolean[] isListening = {false};
+
         micButton.setOnAction(event -> {
-            if(isListening[0] == true){
-
-                voiceController.stop();
-                isListening[0] = false;
-
-                status.setText("Press the microphone to start");
-                micButton.setText("🎤 Start");
-                micButton.getStyleClass().remove("stop-button");
-                micButton.getStyleClass().add("main-button");
-                status.setStyle("-fx-text-fill: green");
-                lastCommand.setText("No commands yet");
-            }else{
-                try{
-                    voiceController.setCommandHandler(recognizedText -> {
-                        Platform.runLater(() -> {
-                            commandInput.setText(recognizedText);
-                            executeButton.fire();
-                        });
-                    });
-
-                    voiceController.start();
-                    isListening[0] = true;
-
-                    status.setText("Listening...");
-                    micButton.setText("🔴 Stop ");
-                    micButton.getStyleClass().remove("main-button");
-                    micButton.getStyleClass().add("stop-button");
-                    status.setStyle("-fx-text-fill: lightgray");
-                    lastCommand.setText("Waiting for voice command ...");
-
-                }catch(Exception e){
-                    status.setText("Error starting microphone");
-                    e.printStackTrace();
-                }
-            }
+            microphoneHandler.handleMicrophone(
+                micButton,
+                status,
+                lastCommand,
+                commandInput,
+                executeButton
+            );
         });
 
         Label footer = new Label ("Rubi Voice = 1.0");
