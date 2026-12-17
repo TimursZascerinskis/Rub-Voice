@@ -142,3 +142,11 @@
 .auth-status-success {
     -fx-text-fill: #10B981;
 }
+
+.mic-status-active {
+    -fx-text-fill: green;
+}
+
+.mic-status-inactive {
+    -fx-text-fill: lightgray;
+}
