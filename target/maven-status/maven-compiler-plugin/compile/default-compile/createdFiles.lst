@@ -1,5 +1,6 @@
 com\voiceapp\auth\LoginView.class
 com\voiceapp\commands\CommandDAO.class
+com\voiceapp\events\CommandEventHandler.class
 com\voiceapp\App.class
 com\voiceapp\commands\CommandExecutor.class
 com\voiceapp\commands\CommandManager.class
