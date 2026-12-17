@@ -8,5 +8,6 @@ com\voiceapp\database\DatabaseConnection.class
 com\voiceapp\auth\RegisterView.class
 com\voiceapp\voice\SpeechRecognizer.class
 com\voiceapp\voice\VoiceController.class
+com\voiceapp\ui\CommandManagementView.class
 com\voiceapp\voice\Microphone.class
 com\voiceapp\ui\MainView.class

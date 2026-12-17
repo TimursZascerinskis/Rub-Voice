@@ -16,11 +16,10 @@ import com.voiceapp.commands.Command;
 import com.voiceapp.commands.CommandManager;
 import com.voiceapp.voice.VoiceController;
 import com.voiceapp.commands.CommandExecutor;
+import com.voiceapp.ui.CommandManagementView;
 
 
 import java.sql.SQLException;
-import javafx.scene.control.ListView;
-
 import com.voiceapp.auth.LoginView;
 
 
@@ -98,114 +97,8 @@ public class App extends Application
         manageCommandsButton.getStyleClass().add("main-button");
 
         manageCommandsButton.setOnAction(event -> {
-            Stage commandStage = new Stage();
-
-            Label windowTitle = new Label("Manage Commands");
-            windowTitle.setStyle("-fx-font-size: 23px; -fx-font-weight: bold; -fx-text-fill: white;");
-
-            ListView<String> commandList = new ListView<>();
-            commandList.setMaxHeight(200);
-            commandList.setMaxWidth(400);
-            //commandList.setStyle("-fx-background-color: #2f4058");
-
-            TextField commandNameInput = new TextField();
-            commandNameInput.setPromptText("Enter command name...");
-            commandNameInput.setStyle("-fx-background-color: #2f4058 ; -fx-text-fill: white;");
-
-            TextField commandActionInput = new TextField();
-            commandActionInput.setPromptText("Enter command action...");
-            commandActionInput.setStyle("-fx-background-color: #2f4058; -fx-text-fill:white;");
-
-            Button addCommandButton = new Button("Add Command");
-            addCommandButton.getStyleClass().add("main-button");
-
-            Button deleteCommandButton = new Button("Delete Command");
-            deleteCommandButton.getStyleClass().add("main-button");
-
-            Button updateCommandButton = new Button("Update Command");
-            updateCommandButton.getStyleClass().add("main-button");
-
-            addCommandButton.setOnAction(addEvent -> {
-                String name = commandNameInput.getText();
-                String action = commandActionInput.getText();
-                Command newCommand = new Command(name, action);
-
-                try {
-                    commandManager.addCommand(userId, newCommand);
-                    commandList.getItems().add(name + " -> " + action);
-
-                    commandNameInput.clear();
-                    commandActionInput.clear();
-                } catch (SQLException e) {
-                    e.printStackTrace();
-                }
-
-            });
-
-            updateCommandButton.setOnAction(updateEvent -> {
-                int index = commandList.getSelectionModel().getSelectedIndex();
-
-                if(index != -1) {
-                    try {
-                        Command command = commandManager.getCommands(userId).get(index);
-
-                        command.setName(commandNameInput.getText());
-                        command.setAction(commandActionInput.getText());
-
-                        commandManager.updateCommand(command.getId(), command.getName(), command.getAction());
-
-                        commandList.getItems().set(
-                            index,
-                            command.getName() + "->" + command.getAction()
-                        );
-                    } catch (SQLException e) {
-                        e.printStackTrace();
-                    }
-
-                }
-            });
-
-            deleteCommandButton.setOnAction(deleteEvent -> {
-                int selectedIndex = commandList.getSelectionModel().getSelectedIndex();
-                if (selectedIndex != -1) {
-                    try {
-                        int commandId = commandManager.getCommands(userId).get(selectedIndex).getId();
-
-                        commandManager.removeCommand(commandId);
-                        commandList.getItems().remove(selectedIndex);
-                    } catch (SQLException e) {
-                        e.printStackTrace();
-                    }
-                }
-            });
-
-            try {
-                for (Command command : commandManager.getCommands(userId)) {
-                    commandList.getItems().add(command.getName() + " -> " + command.getAction());
-                }
-            } catch (SQLException e) {
-                e.printStackTrace();
-            }
-
-
-            VBox commandRoot = new VBox(
-                20,
-                windowTitle,
-                commandList,
-                commandNameInput,
-                commandActionInput,
-                addCommandButton,
-                updateCommandButton,
-                deleteCommandButton
-            );
-            commandRoot.setPadding(new Insets(30));
-            commandRoot.setAlignment(Pos.CENTER);
-            commandRoot.setStyle("-fx-background-color: #1E293B;");
-            commandStage.getIcons().add(logo);
-
-            Scene commandScene = new Scene(commandRoot, 600, 400);
-            commandStage.setScene(commandScene);
-            commandStage.show();
+            CommandManagementView commandView = new CommandManagementView();
+            commandView.show(userId, commandManager, logo);
         });
 
         executeButton.setOnAction (event -> {
