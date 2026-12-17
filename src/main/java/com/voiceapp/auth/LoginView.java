@@ -21,26 +21,29 @@ import com.voiceapp.database.DatabaseConnection;
 public class LoginView{
     public Scene createScene(Stage stage, IntConsumer onLoginSuccess){
         Label title = new Label("RUBI VOICE");
-        title.setStyle(
-            "-fx-font-size: 30px;" +
-            "-fx-font-weight: bold;" +
-            "-fx-text-fill: white;"
-        );
+        title.getStyleClass().add("auth-title");
 
         Label subtitle = new Label("Welcome back!");
-        subtitle.setStyle("-fx-text-fill: lightgray;");
+        subtitle.getStyleClass().add("auth-subtitle");
 
         TextField usernameFied = new TextField();
         usernameFied.setPromptText("Username or Email");
+        usernameFied.getStyleClass().add("auth-input");
 
         PasswordField passwordField = new PasswordField();
         passwordField.setPromptText("Password");
+        passwordField.getStyleClass().add("auth-input");
 
         Button loginButton = new Button("Login");
+        loginButton.setMaxWidth(Double.MAX_VALUE);
+        loginButton.getStyleClass().add("auth-primary-button");
+
         Button registerButton = new Button("Create Account");
+        registerButton.setMaxWidth(Double.MAX_VALUE);
+        registerButton.getStyleClass().add("auth-secondary-button");
 
         Label statusLabel = new Label();
-        statusLabel.setStyle("-fx-text-fill: #EF4444;");
+        statusLabel.getStyleClass().add("auth-status");
 
         registerButton.setOnAction(event -> {
             RegisterView registerView = new RegisterView();
@@ -82,29 +85,6 @@ public class LoginView{
             }
         });
 
-        loginButton.setMaxWidth(Double.MAX_VALUE);
-        registerButton.setMaxWidth(Double.MAX_VALUE);
-
-        String fieldStyle =
-            "-fx-background-color: #334155;" +
-            "-fx-text-fill: white;" +
-            "-fx-prompt-text-fill: lightgray;" +
-            "-fx-background-radius: 8 ;"
-        ;
-
-        usernameFied.setStyle(fieldStyle);
-        passwordField.setStyle(fieldStyle);
-
-        loginButton.setStyle(
-            "-fx-background-color: #2563EB;" +
-            "-fx-text-fill: white ;" +
-            "-fx-font-weight: bold ;"
-        );
-
-        registerButton.setStyle(
-            "-fx-background-color: #475569 ; " +
-            "-fx-text-fill: white;"
-        );
 
         VBox layout = new VBox(
             15,
@@ -120,16 +100,18 @@ public class LoginView{
         layout.setAlignment(Pos.CENTER);
         layout.setPadding(new Insets(40));
         layout.setMaxWidth(350);
-        layout.setStyle("-fx-background-color: #1E293B ;");
+        layout.getStyleClass().add("auth-panel");
 
         VBox root = new VBox(layout);
         root.setAlignment(Pos.CENTER);
-        root.setStyle("-fx-background-color: #0F172A ;");
+        root.getStyleClass().add("auth-root");
 
-        return new Scene(root, 1000, 800);
+        Scene scene = new Scene(root, 1000, 800);
 
+        scene.getStylesheets().add(
+            getClass().getResource("/css/style.css").toExternalForm()
+        );
 
+        return scene;
     }
-
-    
 }

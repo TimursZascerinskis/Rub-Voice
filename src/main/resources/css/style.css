@@ -83,3 +83,50 @@
     -fx-background-color: #2563EB;
     -fx-text-fill: white;
 }
+
+.auth-root {
+    -fx-background-color: #0F172A;
+}
+
+.auth-panel {
+    -fx-background-color: #1E293B;
+    -fx-background-radius: 12px;
+    -fx-padding: 40px;
+    -fx-max-width: 350px;
+}
+
+.auth-title {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.auth-subtitle {
+    -fx-text-fill: lightgray;
+}
+
+.auth-input {
+    -fx-background-color: #334155;
+    -fx-text-fill: white;
+    -fx-prompt-text-fill: #94A3B8;
+    -fx-background-radius: 8px;
+}
+
+.auth-primary-button {
+    -fx-background-color: #2563EB;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8px;
+    -fx-cursor: hand;
+}
+
+.auth-secondary-button {
+    -fx-background-color: #475569;
+    -fx-text-fill: white;
+    -fx-background-radius: 8px;
+    -fx-cursor: hand;
+}
+
+.auth-status {
+    -fx-font-size: 14px;
+}
