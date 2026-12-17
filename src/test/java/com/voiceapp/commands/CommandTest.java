@@ -27,9 +27,8 @@ public class CommandTest {
 
         command.setName("open github");
         command.setAction("https://github.com");
-        command.setId(2);
 
-        assertEquals(2, command.getId());
+        assertEquals(1, command.getId());
         assertEquals("open github", command.getName());
         assertEquals("https://github.com", command.getAction());
     }

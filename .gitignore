@@ -1,0 +1,4 @@
+#dataabse setting
+db.properties
+#maven 
+target/
