@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.sql.SQLException;
 
 public class CommandManager {
-    private CommandDAO commandDAO = new CommandDAO();
+    private final CommandDAO commandDAO = new CommandDAO();
     // CREATE
     public void addCommand(int userId, Command command) throws SQLException {
         commandDAO.addCommand(userId, command);
