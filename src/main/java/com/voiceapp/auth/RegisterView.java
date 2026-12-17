@@ -9,7 +9,7 @@ import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
-import javafx.scene.control.Alert;
+
 
 import com.voiceapp.database.DatabaseConnection;
 import java.sql.Connection;
@@ -19,31 +19,37 @@ import java.sql.SQLException;
 public class RegisterView{
     public Scene createScene(Stage stage){
         Label title = new Label("CREATE ACCOUNT");
-        title.setStyle(
-            "-fx-font-size: 28px;" +
-            "-fx-font-weight: bold ;" +
-            "-fx-text-fill: white;"
-        );
+        title.getStyleClass().add("auth-title");
+
         Label subtitle = new Label("Join Rubi Voice");
-        subtitle.setStyle("-fx-text-fill: lightgray;");
+        subtitle.getStyleClass().add("auth-subtitle");
 
         TextField usernameFied = new TextField();
         usernameFied.setPromptText("Username");
+        usernameFied.getStyleClass().add("auth-input");
 
         TextField emailFied = new TextField();
         emailFied.setPromptText("Email");
+        emailFied.getStyleClass().add("auth-input");
 
         PasswordField passwordField = new PasswordField();
         passwordField.setPromptText("Password");
+        passwordField.getStyleClass().add("auth-input");
 
         PasswordField confirmPasswordField = new PasswordField();
         confirmPasswordField.setPromptText("Confirm Password");
+        confirmPasswordField.getStyleClass().add("auth-input");
 
         Button registerButton = new Button("Create Account");
+        registerButton.setMaxWidth(Double.MAX_VALUE);
+        registerButton.getStyleClass().add("auth-primary-button");
+
         Button loginButton = new Button("Back to Login");
+        loginButton.setMaxWidth(Double.MAX_VALUE);
+        loginButton.getStyleClass().add("auth-secondary-button");
 
         Label statusLabel = new Label();
-        statusLabel.setStyle("-fx-text-fill: white; -fx-font-size: 14px;");
+        statusLabel.getStyleClass().add("auth-status");
 
         loginButton.setOnAction(event -> {
             LoginView loginView = new LoginView();
@@ -56,12 +62,18 @@ public class RegisterView{
             String password = passwordField.getText();
             String confirmPassword = confirmPasswordField.getText();
 
+            statusLabel.getStyleClass().removeAll(
+                "auth-status-warning",
+                "auth-status-error",
+                "auth-status-success"
+            );
+
             if (username.isEmpty() || email.isEmpty() || password.isEmpty() || confirmPassword.isEmpty()) {
                 statusLabel.setText("Please fill in all fields.");
-                statusLabel.setStyle("-fx-text-fill: #F59E0B;");
+                statusLabel.getStyleClass().add("auth-status-warning");
             } else if (!password.equals(confirmPassword)) {
                 statusLabel.setText("Passwords do not match.");
-                statusLabel.setStyle("-fx-text-fill: #EF4444;");
+                statusLabel.getStyleClass().add("auth-status-error");
             } else {
                 String sql = "INSERT INTO users (username, email, password) VALUES (?, ?, ?)";
                 try (Connection conn = DatabaseConnection.getConnection();
@@ -72,41 +84,16 @@ public class RegisterView{
                         statement.executeUpdate();
     
                         statusLabel.setText("Account created successfully!");
-                        statusLabel.setStyle("-fx-text-fill: #10B981;");
+                        statusLabel.getStyleClass().add("auth-status-success");
     
                     } catch (SQLException e) {
                         statusLabel.setText("Error creating account: " + e.getMessage());
-                        statusLabel.setStyle("-fx-text-fill: #EF4444;");
+                        statusLabel.getStyleClass().add("auth-status-error");
                         System.out.println("Error creating account: " + e.getMessage());
                     }
             }
         });
 
-        String fieldStyle  =
-            "-fx-background-color: #334155;" +
-            "-fx-text-fill : white;" +
-            "-fx-prompt-text-fill: #94A3B8;" +
-            "-fx-background-radius: 8;"
-        ;
-        usernameFied.setStyle(fieldStyle);
-        emailFied.setStyle(fieldStyle);
-        passwordField.setStyle(fieldStyle);
-        confirmPasswordField.setStyle(fieldStyle);
-
-        registerButton.setMaxWidth(Double.MAX_VALUE);
-        loginButton.setMaxWidth(Double.MAX_VALUE);
-
-
-        registerButton.setStyle(
-            "-fx-background-color: #2563EB ;" +
-            "-fx-text-fill: white ;" +
-            "-fx-font-weight: bold;"
-        );
-
-        loginButton.setStyle(
-            "-fx-background-color: #475569 ;" +
-            "-fx-text-fill: white ;"
-        );
         VBox layout = new VBox(
             15,
             title,
@@ -123,11 +110,19 @@ public class RegisterView{
         layout.setAlignment(Pos.CENTER);
         layout.setPadding(new Insets(40));
         layout.setMaxWidth(350);
-        layout.setStyle("-fx-background-color: #1E293B;");
+        layout.getStyleClass().add("auth-panel");
 
         VBox root  =new VBox(layout);
         root.setAlignment(Pos.CENTER);
-        root.setStyle("-fx-background-color: #0F172A;");
-        return new Scene(root, 1000, 800);
+        root.getStyleClass().add("auth-root");
+
+
+        Scene scene = new Scene(root, 1000, 800);
+
+        scene.getStylesheets().add(
+            getClass().getResource("/css/style.css").toExternalForm()
+        );
+
+        return scene;
     }
 }
