@@ -38,7 +38,6 @@ public class App extends Application
 //mvn javafx:run
 
 //style for switch language button
-//style list in manage commands window
 //sound level indicator
 // check if microphone is working
 //database commands

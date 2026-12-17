@@ -33,9 +33,11 @@ public class CommandManagementView {
 
         TextField commandNameInput = new TextField();
         commandNameInput.setPromptText("Enter command name...");
+        commandNameInput.getStyleClass().add("command-input");
 
         TextField commandActionInput = new TextField();
         commandActionInput.setPromptText("Enter command action...");
+        commandActionInput.getStyleClass().add("command-input");
 
         Button addCommandButton = new Button("Add Command");
         Button deleteCommandButton = new Button("Delete Command");
