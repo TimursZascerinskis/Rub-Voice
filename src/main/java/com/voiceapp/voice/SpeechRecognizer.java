@@ -4,8 +4,8 @@ import org.vosk.Recognizer;
 
 public class SpeechRecognizer {
 
-    private Model model;
-    private Recognizer recognizer;
+    private final Model model;
+    private final Recognizer recognizer;
 
     public SpeechRecognizer() throws Exception {
         model = new Model("models/vosk-model-small-en-us-0.15");
@@ -36,5 +36,4 @@ public class SpeechRecognizer {
         return "";
 
     }
-    
 }
