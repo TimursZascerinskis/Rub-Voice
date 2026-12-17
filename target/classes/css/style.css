@@ -57,3 +57,9 @@
     -fx-text-fill: lightgray;
     -fx-font-size: 10px;
 }
+
+.management-title {
+    -fx-font-size: 23px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}

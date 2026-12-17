@@ -24,9 +24,7 @@ public class CommandManagementView {
         Stage commandStage = new Stage();
 
         Label windowTitle = new Label("Manage Commands");
-        windowTitle.setStyle(
-            "-fx-font-size: 23px; -fx-font-weight: bold; -fx-text-fill: white;"
-        );
+        windowTitle.getStyleClass().add("management-title");
 
         ListView<String> commandList = new ListView<>();
         commandList.setMaxHeight(200);
