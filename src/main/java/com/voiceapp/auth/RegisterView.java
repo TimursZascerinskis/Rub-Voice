@@ -10,13 +10,12 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
-
-import com.voiceapp.database.DatabaseConnection;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
+import com.voiceapp.sql.AuthDAO;
 import java.sql.SQLException;
 
 public class RegisterView{
+    private final AuthDAO authDAO = new AuthDAO();
+    
     public Scene createScene(Stage stage){
         Label title = new Label("CREATE ACCOUNT");
         title.getStyleClass().add("auth-title");
@@ -75,22 +74,16 @@ public class RegisterView{
                 statusLabel.setText("Passwords do not match.");
                 statusLabel.getStyleClass().add("auth-status-error");
             } else {
-                String sql = "INSERT INTO users (username, email, password) VALUES (?, ?, ?)";
-                try (Connection conn = DatabaseConnection.getConnection();
-                        PreparedStatement statement  = conn.prepareStatement(sql)) {
-                        statement.setString(1, username);
-                        statement.setString(2, email);
-                        statement.setString(3, password);
-                        statement.executeUpdate();
-    
-                        statusLabel.setText("Account created successfully!");
-                        statusLabel.getStyleClass().add("auth-status-success");
-    
-                    } catch (SQLException e) {
-                        statusLabel.setText("Error creating account: " + e.getMessage());
-                        statusLabel.getStyleClass().add("auth-status-error");
-                        System.out.println("Error creating account: " + e.getMessage());
-                    }
+                try {
+                    authDAO.register(username, email, password);
+                    statusLabel.setText("Account created successfully!");
+                    statusLabel.getStyleClass().add("auth-status-success");
+
+                } catch (SQLException e) {
+                    statusLabel.setText("Error creating account: " + e.getMessage());
+                    statusLabel.getStyleClass().add("auth-status-error");
+                    System.out.println("Error creating account: " + e.getMessage());
+                }
             }
         });
 
@@ -112,7 +105,7 @@ public class RegisterView{
         layout.setMaxWidth(350);
         layout.getStyleClass().add("auth-panel");
 
-        VBox root  =new VBox(layout);
+        VBox root  = new VBox(layout);
         root.setAlignment(Pos.CENTER);
         root.getStyleClass().add("auth-root");
 

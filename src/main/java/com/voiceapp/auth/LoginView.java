@@ -10,15 +10,14 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.function.IntConsumer;
 
-import com.voiceapp.database.DatabaseConnection;
+import com.voiceapp.sql.AuthDAO;
 
 public class LoginView{
+    private final AuthDAO authDAO = new AuthDAO();
+
     public Scene createScene(Stage stage, IntConsumer onLoginSuccess){
         Label title = new Label("RUBI VOICE");
         title.getStyleClass().add("auth-title");
@@ -59,29 +58,19 @@ public class LoginView{
                 return;
             }
 
-            String sql = "SELECT id FROM users WHERE (username = ? OR email = ?) AND password = ?";
+            try {
+                int userId = authDAO.login(usernameOrEmail, password);
 
-            try (Connection connection = DatabaseConnection.getConnection()) {
-                PreparedStatement statement = connection.prepareStatement(sql);
-
-                statement.setString(1, usernameOrEmail);
-                statement.setString(2, usernameOrEmail);
-                statement.setString(3, password);
-
-                ResultSet result = statement.executeQuery();
-
-                if (result.next()) {
-
-                    int userId = result.getInt("id");
+                if (userId != -1) {
                     statusLabel.setText("Login successful!");
                     onLoginSuccess.accept(userId);
                 } else {
                     statusLabel.setText("Invalid username/email or password.");
                 }
+
             } catch (SQLException e) {
                 e.printStackTrace();
                 statusLabel.setText("Login error: " + e.getMessage());
-                System.out.println("Login error: " + e.getMessage());
             }
         });
 
