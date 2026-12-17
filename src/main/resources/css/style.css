@@ -63,3 +63,23 @@
     -fx-font-weight: bold;
     -fx-text-fill: white;
 }
+
+.command-list {
+    -fx-background-color: #334155;
+    -fx-control-inner-background: #334155;
+    -fx-background-radius: 10px;
+    -fx-border-radius: 10px;
+    -fx-border-color: #475569;
+    -fx-text-fill: white;
+}
+
+.command-list .list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+    -fx-padding: 10px;
+}
+
+.command-list .list-cell:selected {
+    -fx-background-color: #2563EB;
+    -fx-text-fill: white;
+}

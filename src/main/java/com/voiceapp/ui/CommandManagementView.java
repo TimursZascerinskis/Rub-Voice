@@ -27,6 +27,7 @@ public class CommandManagementView {
         windowTitle.getStyleClass().add("management-title");
 
         ListView<String> commandList = new ListView<>();
+        commandList.getStyleClass().add("command-list");
         commandList.setMaxHeight(200);
         commandList.setMaxWidth(400);
 
