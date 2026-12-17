@@ -36,11 +36,7 @@ public class MainView {
         MicrophoneEventHandler microphoneHandler = new MicrophoneEventHandler(voiceController);
 
         try{
-            if(commandManager.getCommands(userId).isEmpty()){
-                commandManager.addCommand(userId, new Command("open youtube", "https://www.youtube.com"));
-                commandManager.addCommand(userId, new Command("open browser", "https://www.google.com"));
-                commandManager.addCommand(userId, new Command("open notepad", "notepad"));
-            }
+            commandManager.addDefaultCommandsIfEmpty(userId);
         } catch (SQLException e) {
             e.printStackTrace();
         }

@@ -21,4 +21,13 @@ public class CommandManager {
     public void removeCommand(int commandId) throws SQLException {
         commandDAO.deleteCommand(commandId);
     }
+    //  DEFAULT COMMANDS
+    public void addDefaultCommandsIfEmpty(int userId) throws SQLException {
+
+        if (getCommands(userId).isEmpty()) {
+            addCommand(userId, new Command("open youtube", "https://www.youtube.com"));
+            addCommand(userId, new Command("open browser", "https://www.google.com"));
+            addCommand(userId, new Command("open notepad", "notepad"));
+        }
+    }
 }
