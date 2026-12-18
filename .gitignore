@@ -4,6 +4,9 @@ db.properties
 target/
 # Vosk model
 models/
+# Maven build files
+target/
+
 
 #pom.vml
 #README.md
