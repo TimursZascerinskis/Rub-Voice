@@ -71,19 +71,19 @@ public class RegisterView{
             );
 
             if (username.isEmpty() || email.isEmpty() || password.isEmpty() || confirmPassword.isEmpty()) {
-                statusLabel.setText("Please fill in all fields.");
+                statusLabel.setText(LanguageManager.getText("fill_all_fields"));
                 statusLabel.getStyleClass().add("auth-status-warning");
             } else if (!password.equals(confirmPassword)) {
-                statusLabel.setText("Passwords do not match.");
+                statusLabel.setText(LanguageManager.getText("passwords_not_match"));
                 statusLabel.getStyleClass().add("auth-status-error");
             } else {
                 try {
                     authDAO.register(username, email, password);
-                    statusLabel.setText("Account created successfully!");
+                    statusLabel.setText(LanguageManager.getText("account_created"));
                     statusLabel.getStyleClass().add("auth-status-success");
 
                 } catch (SQLException e) {
-                    statusLabel.setText("Error creating account: " + e.getMessage());
+                    statusLabel.setText(LanguageManager.getText("account_creation_error") + e.getMessage());
                     statusLabel.getStyleClass().add("auth-status-error");
                     System.out.println("Error creating account: " + e.getMessage());
                 }

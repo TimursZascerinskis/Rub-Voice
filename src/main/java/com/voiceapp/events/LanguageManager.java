@@ -32,6 +32,10 @@ public class LanguageManager {
         english.put("create_account", "CREATE ACCOUNT");
         english.put("join_rubi_voice", "Join Rubi Voice");
         english.put("back_to_login", "Back to Login");
+        english.put("fill_all_fields", "Please fill in all fields.");
+        english.put("passwords_not_match", "Passwords do not match.");
+        english.put("account_created", "Account created successfully!");
+        english.put("account_creation_error", "Error creating account: ");
 
         latvian.put("login", "Pieteikties");
         latvian.put("register", "Reģistrēties");
@@ -54,6 +58,11 @@ public class LanguageManager {
         latvian.put("create_account", "IZVEIDOT KONTU");
         latvian.put("join_rubi_voice", "Pievienojies Rubi Voice");
         latvian.put("back_to_login", "Atpakaļ uz pieteikšanos");
+        latvian.put("fill_all_fields", "Lūdzu, aizpildiet visus laukus.");
+        latvian.put("passwords_not_match", "Paroles nesakrīt.");
+        latvian.put("account_created", "Konts veiksmīgi izveidots!");
+        latvian.put("account_creation_error", "Kļūda, veidojot kontu: ");
+
     }
 
     public static void setLanguage(String language) {
