@@ -150,3 +150,10 @@
 .mic-status-inactive {
     -fx-text-fill: lightgray;
 }
+
+.last-command-title {
+    -fx-text-fill: #94A3B8;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-letter-spacing: 2px;
+}

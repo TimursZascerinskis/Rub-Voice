@@ -7,40 +7,35 @@ import javafx.scene.control.TextField;
 public class LanguageEventHandler {
 
     public void handleLanguageChange(
-        String language,
-        Label title,
-        Label subtitle,
-        Label status,
-        Label lastCommandTitle,
-        Button micButton,
-        Button manageCommandsButton,
-        Button executeButton,
-        TextField commandInput,
-        boolean isListening
-    ) {
-        if ("English".equals(language)) {
-            title.setText("RUBI VOICE APP");
-            subtitle.setText("Voice Assistant");
+    String language,
+    Label title,
+    Label subtitle,
+    Label status,
+    Label lastCommandTitle,
+    Button micButton,
+    Button manageCommandsButton,
+    Button executeButton,
+    TextField commandInput,
+    boolean isListening
+) {
+    LanguageManager.setLanguage(language);
 
-            status.setText(isListening ? "Listening..." : "Press the microphone to start");
-            micButton.setText(isListening ? "🔴 Stop" : "🎤 Start");
+    title.setText("RUBI VOICE APP");
+    subtitle.setText(LanguageManager.getText("voice_assistant"));
 
-            lastCommandTitle.setText("LAST COMMAND");
-            manageCommandsButton.setText("Manage Commands");
-            executeButton.setText("Execute");
-            commandInput.setPromptText("Enter a command...");
+    status.setText(
+        LanguageManager.getText(
+            isListening ? "listening" : "press_microphone"
+        )
+    );
 
-        } else if ("Latviešu".equals(language)) {
-            title.setText("RUBI VOICE APP");
-            subtitle.setText("Balss asistents");
+    micButton.setText(
+        LanguageManager.getText(isListening ? "stop" : "start")
+    );
 
-            status.setText(isListening ? "Klausās..." : "Nospiediet mikrofonu, lai sāktu");
-            micButton.setText(isListening ? "🔴 Apturēt" : "🎤 Sākt");
-
-            lastCommandTitle.setText("PĒDĒJĀ KOMANDA");
-            manageCommandsButton.setText("Pārvaldīt komandas");
-            executeButton.setText("Izpildīt");
-            commandInput.setPromptText("Ievadiet komandu...");
-        }
-    }
+    lastCommandTitle.setText(LanguageManager.getText("last_command"));
+    manageCommandsButton.setText(LanguageManager.getText("manage_commands"));
+    executeButton.setText(LanguageManager.getText("execute"));
+    commandInput.setPromptText(LanguageManager.getText("enter_command"));
+}
 }

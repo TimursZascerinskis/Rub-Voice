@@ -40,6 +40,21 @@ public class LanguageManager {
         english.put("login_success", "Login successful!");
         english.put("login_invalid", "Invalid username/email or password.");
         english.put("login_error", "Login error: ");
+        english.put("voice_assistant", "Voice Assistant");
+        english.put("listening", "Listening...");
+        english.put("press_microphone", "Press the microphone to start");
+        english.put("start", "🎤 Start");
+        english.put("stop", "🔴 Stop");
+        english.put("last_command", "LAST COMMAND");
+        english.put("manage_commands", "Manage Commands");
+        english.put("execute", "Execute");
+        english.put("enter_command", "Enter a command...");
+        english.put("manage_commands", "Manage Commands");
+        english.put("enter_command_name", "Enter command name...");
+        english.put("enter_command_action", "Enter command action...");
+        english.put("add_command", "Add Command");
+        english.put("delete_command", "Delete Command");
+        english.put("update_command", "Update Command");
 
         latvian.put("login", "Pieteikties");
         latvian.put("register", "Reģistrēties");
@@ -70,6 +85,21 @@ public class LanguageManager {
         latvian.put("login_success", "Pieteikšanās veiksmīga!");
         latvian.put("login_invalid", "Nederīgs lietotājvārds/e-pasts vai parole.");
         latvian.put("login_error", "Pieteikšanās kļūda: ");
+        latvian.put("voice_assistant", "Balss asistents");
+        latvian.put("listening", "Klausās...");
+        latvian.put("press_microphone", "Nospiediet mikrofonu, lai sāktu");
+        latvian.put("start", "🎤 Sākt");
+        latvian.put("stop", "🔴 Apturēt");
+        latvian.put("last_command", "PĒDĒJĀ KOMANDA");
+        latvian.put("manage_commands", "Pārvaldīt komandas");
+        latvian.put("execute", "Izpildīt");
+        latvian.put("enter_command", "Ievadiet komandu...");
+        latvian.put("manage_commands", "Pārvaldīt komandas");
+        latvian.put("enter_command_name", "Ievadiet komandas nosaukumu...");
+        latvian.put("enter_command_action", "Ievadiet komandas darbību...");
+        latvian.put("add_command", "Pievienot komandu");
+        latvian.put("delete_command", "Dzēst komandu");
+        latvian.put("update_command", "Atjaunināt komandu");
     }
 
     public static void setLanguage(String language) {

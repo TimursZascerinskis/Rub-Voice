@@ -3,6 +3,7 @@ package com.voiceapp.ui;
 
 import com.voiceapp.commands.Command;
 import com.voiceapp.commands.CommandManager;
+import com.voiceapp.events.LanguageManager;
 
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -16,6 +17,7 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
 import java.sql.SQLException;
+import javafx.scene.control.ComboBox;
 
 public class CommandManagementView {
 
@@ -23,8 +25,12 @@ public class CommandManagementView {
 
         Stage commandStage = new Stage();
 
-        Label windowTitle = new Label("Manage Commands");
+        Label windowTitle = new Label(LanguageManager.getText("manage_commands"));
         windowTitle.getStyleClass().add("management-title");
+
+        ComboBox<String> languageSelector = new ComboBox<>();
+        languageSelector.getItems().addAll("English", "Latviešu");
+        languageSelector.setValue(LanguageManager.getCurrentLanguage());
 
         ListView<String> commandList = new ListView<>();
         commandList.getStyleClass().add("command-list");
@@ -32,16 +38,16 @@ public class CommandManagementView {
         commandList.setMaxWidth(400);
 
         TextField commandNameInput = new TextField();
-        commandNameInput.setPromptText("Enter command name...");
+        commandNameInput.setPromptText(LanguageManager.getText("enter_command_name"));
         commandNameInput.getStyleClass().add("command-input");
 
         TextField commandActionInput = new TextField();
-        commandActionInput.setPromptText("Enter command action...");
+        commandActionInput.setPromptText(LanguageManager.getText("enter_command_action"));
         commandActionInput.getStyleClass().add("command-input");
 
-        Button addCommandButton = new Button("Add Command");
-        Button deleteCommandButton = new Button("Delete Command");
-        Button updateCommandButton = new Button("Update Command");
+        Button addCommandButton = new Button(LanguageManager.getText("add_command"));
+        Button deleteCommandButton = new Button(LanguageManager.getText("delete_command"));
+        Button updateCommandButton = new Button(LanguageManager.getText("update_command"));
 
         addCommandButton.getStyleClass().add("main-button");
         deleteCommandButton.getStyleClass().add("main-button");
@@ -147,7 +153,7 @@ public class CommandManagementView {
         );
 
         commandStage.getIcons().add(logo);
-        commandStage.setTitle("Manage Commands");
+        commandStage.setTitle(LanguageManager.getText("manage_commands"));
         commandStage.setScene(commandScene);
         commandStage.show();
     }

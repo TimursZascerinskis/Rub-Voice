@@ -68,6 +68,7 @@ public class MainView {
         lastCommand.getStyleClass().add("last-command");
 
         Label lastCommandTitle = new Label("LAST COMMAND");
+        lastCommandTitle.getStyleClass().add("last-command-title");
 
         VBox commandPanel = new VBox(10, lastCommandTitle, lastCommand);
 
