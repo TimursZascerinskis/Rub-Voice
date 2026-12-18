@@ -53,9 +53,15 @@ public class LoginView{
         loginButton.setOnAction(event -> {
             String usernameOrEmail = usernameFied.getText().trim();
             String password = passwordField.getText();
+            statusLabel.getStyleClass().removeAll(
+                "auth-status-warning",
+                "auth-status-error",
+                "auth-status-success"
+            );
 
             if (usernameOrEmail.isEmpty() || password.isEmpty()) {
-                statusLabel.setText("Please fill in all fields.");
+                statusLabel.setText(LanguageManager.getText("login_fill_fields"));
+                statusLabel.getStyleClass().add("auth-status-warning");
                 return;
             }
 
@@ -63,15 +69,18 @@ public class LoginView{
                 int userId = authDAO.login(usernameOrEmail, password);
 
                 if (userId != -1) {
-                    statusLabel.setText("Login successful!");
+                    statusLabel.setText(LanguageManager.getText("login_success"));
+                    statusLabel.getStyleClass().add("auth-status-success");
                     onLoginSuccess.accept(userId);
                 } else {
-                    statusLabel.setText("Invalid username/email or password.");
+                    statusLabel.setText(LanguageManager.getText("login_invalid"));
+                    statusLabel.getStyleClass().add("auth-status-error");
                 }
 
             } catch (SQLException e) {
                 e.printStackTrace();
-                statusLabel.setText("Login error: " + e.getMessage());
+                statusLabel.setText(LanguageManager.getText("login_error") + e.getMessage());
+                statusLabel.getStyleClass().add("auth-status-error");
             }
         });
 

@@ -36,6 +36,10 @@ public class LanguageManager {
         english.put("passwords_not_match", "Passwords do not match.");
         english.put("account_created", "Account created successfully!");
         english.put("account_creation_error", "Error creating account: ");
+        english.put("login_fill_fields", "Please fill in all fields.");
+        english.put("login_success", "Login successful!");
+        english.put("login_invalid", "Invalid username/email or password.");
+        english.put("login_error", "Login error: ");
 
         latvian.put("login", "Pieteikties");
         latvian.put("register", "Reģistrēties");
@@ -62,7 +66,10 @@ public class LanguageManager {
         latvian.put("passwords_not_match", "Paroles nesakrīt.");
         latvian.put("account_created", "Konts veiksmīgi izveidots!");
         latvian.put("account_creation_error", "Kļūda, veidojot kontu: ");
-
+        latvian.put("login_fill_fields", "Lūdzu, aizpildiet visus laukus.");
+        latvian.put("login_success", "Pieteikšanās veiksmīga!");
+        latvian.put("login_invalid", "Nederīgs lietotājvārds/e-pasts vai parole.");
+        latvian.put("login_error", "Pieteikšanās kļūda: ");
     }
 
     public static void setLanguage(String language) {
