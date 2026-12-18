@@ -5,7 +5,7 @@ import java.util.Map;
 
 public class LanguageManager {
 
-    private static String currentLanguage = "English";
+    private static String currentLanguage = "Latviešu";
 
     private static final Map<String, String> english = new HashMap<>();
     private static final Map<String, String> latvian = new HashMap<>();
@@ -29,6 +29,9 @@ public class LanguageManager {
         english.put("language", "Language");
         english.put("last_command", "Last command");
         english.put("welcome", "Welcome");
+        english.put("create_account", "CREATE ACCOUNT");
+        english.put("join_rubi_voice", "Join Rubi Voice");
+        english.put("back_to_login", "Back to Login");
 
         latvian.put("login", "Pieteikties");
         latvian.put("register", "Reģistrēties");
@@ -48,6 +51,9 @@ public class LanguageManager {
         latvian.put("language", "Valoda");
         latvian.put("last_command", "Pēdējā komanda");
         latvian.put("welcome", "Laipni lūdzam");
+        latvian.put("create_account", "IZVEIDOT KONTU");
+        latvian.put("join_rubi_voice", "Pievienojies Rubi Voice");
+        latvian.put("back_to_login", "Atpakaļ uz pieteikšanos");
     }
 
     public static void setLanguage(String language) {

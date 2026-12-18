@@ -11,6 +11,8 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
 import com.voiceapp.sql.AuthDAO;
+import com.voiceapp.events.LanguageManager;
+
 import java.sql.SQLException;
 import java.util.function.IntConsumer;
 
@@ -18,33 +20,33 @@ public class RegisterView{
     private final AuthDAO authDAO = new AuthDAO();
     
     public Scene createScene(Stage stage, IntConsumer onLoginSuccess) {
-        Label title = new Label("CREATE ACCOUNT");
+        Label title = new Label(LanguageManager.getText("create_account"));
         title.getStyleClass().add("auth-title");
 
-        Label subtitle = new Label("Join Rubi Voice");
+        Label subtitle = new Label(LanguageManager.getText("join_rubi_voice"));
         subtitle.getStyleClass().add("auth-subtitle");
 
         TextField usernameFied = new TextField();
-        usernameFied.setPromptText("Username");
+        usernameFied.setPromptText(LanguageManager.getText("username"));
         usernameFied.getStyleClass().add("auth-input");
 
         TextField emailFied = new TextField();
-        emailFied.setPromptText("Email");
+        emailFied.setPromptText(LanguageManager.getText("email"));
         emailFied.getStyleClass().add("auth-input");
 
         PasswordField passwordField = new PasswordField();
-        passwordField.setPromptText("Password");
+        passwordField.setPromptText(LanguageManager.getText("password"));
         passwordField.getStyleClass().add("auth-input");
 
         PasswordField confirmPasswordField = new PasswordField();
-        confirmPasswordField.setPromptText("Confirm Password");
+        confirmPasswordField.setPromptText(LanguageManager.getText("confirm_password"));
         confirmPasswordField.getStyleClass().add("auth-input");
 
-        Button registerButton = new Button("Create Account");
+        Button registerButton = new Button(LanguageManager.getText("register"));
         registerButton.setMaxWidth(Double.MAX_VALUE);
         registerButton.getStyleClass().add("auth-primary-button");
 
-        Button loginButton = new Button("Back to Login");
+        Button loginButton = new Button(LanguageManager.getText("back_to_login"));
         loginButton.setMaxWidth(Double.MAX_VALUE);
         loginButton.getStyleClass().add("auth-secondary-button");
 
