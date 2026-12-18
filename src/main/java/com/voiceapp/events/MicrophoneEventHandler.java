@@ -35,7 +35,8 @@ public class MicrophoneEventHandler {
             micButton.getStyleClass().remove("stop-button");
             micButton.getStyleClass().add("main-button");
 
-            status.setStyle("-fx-text-fill: green");
+            status.getStyleClass().remove("mic-status-inactive");
+            status.getStyleClass().add("mic-status-active");
             lastCommand.setText("No commands yet");
 
         } else {
@@ -57,7 +58,8 @@ public class MicrophoneEventHandler {
                 micButton.getStyleClass().remove("main-button");
                 micButton.getStyleClass().add("stop-button");
 
-                status.setStyle("-fx-text-fill: lightgray");
+                status.getStyleClass().remove("mic-status-active");
+                status.getStyleClass().add("mic-status-inactive");
                 lastCommand.setText("Waiting for voice command ...");
                 
             } catch (Exception e) {

@@ -3,6 +3,7 @@ C:\Users\timiz\pt_prakse\rubi-voice\src\main\java\com\voiceapp\voice\SpeechRecog
 C:\Users\timiz\pt_prakse\rubi-voice\src\main\java\com\voiceapp\events\MicrophoneEventHandler.java
 C:\Users\timiz\pt_prakse\rubi-voice\src\main\java\com\voiceapp\ui\MainView.java
 C:\Users\timiz\pt_prakse\rubi-voice\src\main\java\com\voiceapp\commands\Command.java
+C:\Users\timiz\pt_prakse\rubi-voice\src\main\java\com\voiceapp\events\LanguageManager.java
 C:\Users\timiz\pt_prakse\rubi-voice\src\main\java\com\voiceapp\sql\AuthDAO.java
 C:\Users\timiz\pt_prakse\rubi-voice\src\main\java\com\voiceapp\database\DatabaseConnection.java
 C:\Users\timiz\pt_prakse\rubi-voice\src\main\java\com\voiceapp\auth\RegisterView.java

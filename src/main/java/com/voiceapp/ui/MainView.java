@@ -100,9 +100,6 @@ public class MainView {
             );
         });
 
-
-
-
         micButton.setOnAction(event -> {
             microphoneHandler.handleMicrophone(
                 micButton,
