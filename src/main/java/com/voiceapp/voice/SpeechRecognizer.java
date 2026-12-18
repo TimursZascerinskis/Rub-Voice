@@ -36,4 +36,8 @@ public class SpeechRecognizer {
         return "";
 
     }
+    public void close() {
+        recognizer.close();
+        model.close();
+    }
 }
