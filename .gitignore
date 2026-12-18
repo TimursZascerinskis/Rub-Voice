@@ -4,3 +4,6 @@ db.properties
 target/
 # Vosk model
 models/
+
+#pom.vml
+#README.md
