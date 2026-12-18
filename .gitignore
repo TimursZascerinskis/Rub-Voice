@@ -2,3 +2,5 @@
 db.properties
 #maven 
 target/
+# Vosk model
+models/
