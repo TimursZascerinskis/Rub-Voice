@@ -1,6 +1,6 @@
 com\voiceapp\database\DatabaseConnectionTest.class
 com\voiceapp\sql\AuthDAOTest.class
 com\voiceapp\AppTest.class
+com\voiceapp\commands\CommandExecutorTest.class
 com\voiceapp\events\LanguageManagerTest.class
-com\voiceapp\commands\CommandManagerTest.class
 com\voiceapp\voice\SpeechRecognizerTest.class
